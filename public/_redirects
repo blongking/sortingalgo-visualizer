@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/).
+# Sorting moved from /sorting/<algo> to the root (/<algo>) on 11 Nov 2026; its start page is now home.
+/sorting              /          301
+/sorting/race         /race      301
+/sorting/:slug        /:slug     301
+/es/sorting           /es        301
+/es/sorting/race      /es/race   301
+/es/sorting/:slug     /es/:slug  301

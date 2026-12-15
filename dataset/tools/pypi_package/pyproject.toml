@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sortingalgo-bench"
+version = "0.1.0"
+description = "Deterministic comparison, swap and write counts for nine sorting algorithms across input distributions, with the SortingAlgo benchmark dataset."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE"]
+authors = [{ name = "SortingAlgo" }]
+keywords = ["sorting algorithms", "algorithm complexity", "benchmarks", "computer science education", "data structures"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Topic :: Education",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://sortingalgo.com"
+Dataset = "https://sortingalgo.com/data/how-much-work/"
+DOI = "https://doi.org/10.5281/zenodo.24510183"
+
+[tool.setuptools]
+packages = ["sortingalgo_bench"]
+
+[tool.setuptools.package-data]
+sortingalgo_bench = ["data.csv"]

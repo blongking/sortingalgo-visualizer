@@ -1,0 +1,85 @@
+name: ci
+
+# PRs only (13 Nov 2026): main only changes through PRs, which already passed this workflow, so a second
+# full run on every merge just spent Actions minutes. Run it on main by hand from the Actions tab if needed.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Decides whether a PR touches code. Manual runs always run everything.
+  # The other jobs skip when code is "false"; GitHub counts a skipped required check as passed.
+  # If this job fails, code is empty and everything runs.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 2 # the PR merge commit and its base parent
+      - id: filter
+        run: |
+          if [ "${{ github.event_name }}" != pull_request ]; then
+            echo code=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          code=false
+          while IFS= read -r f; do
+            case "$f" in
+              # Files nothing in the build or tests reads. Keep this list short and safe.
+              *.md|docs/*|LICENSE.txt) ;;
+              *) code=true; echo "code change: $f"; break ;;
+            esac
+          done < <(git diff --name-only HEAD^1 HEAD)
+          echo code=$code >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version from packageManager in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # engines.node >=24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: make ci
+
+  # One job for all four devices (13 Nov 2026: was a 4-job matrix plus a summary job). Every job pays its
+  # own container start, apt and pnpm install, and bills rounded up to the minute, so the matrix cost
+  # about four times the setup. Playwright still runs every project; the report artifact covers all four.
+  # The ruleset on main requires a check named "e2e": this job is it.
+  e2e:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # The job runs in the Playwright image.
+    container:
+      # Keep this tag equal to the installed @playwright/test version (pnpm exec playwright --version).
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      # The Playwright image ships without make.
+      - run: apt-get update && apt-get install -y --no-install-recommends make
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: make e2e
+        env:
+          STEP_SENTENCES: 1 # the slow step-sentence check, skipped locally by default
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

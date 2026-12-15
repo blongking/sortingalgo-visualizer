@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sorting networks explained: sort any 8 numbers with 19 comparators · SortingAlgo</title>
+<meta name="description" content="How a sorting network sorts with fixed compare-and-swap gates: a 5-gate network for 4 numbers, a 19-gate network for 8, and the 0-1 principle." />
+<link rel="canonical" href="https://sortingalgo.com/learn/sorting-networks/" />
+<link rel="alternate" hreflang="en" href="https://sortingalgo.com/learn/sorting-networks/" />
+<link rel="alternate" hreflang="es" href="https://sortingalgo.com/es/learn/sorting-networks/" />
+<link rel="alternate" hreflang="x-default" href="https://sortingalgo.com/learn/sorting-networks/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Sorting networks explained: sort any 8 numbers with 19 comparators" />
+<meta property="og:description" content="How a sorting network sorts with fixed compare-and-swap gates: a 5-gate network for 4 numbers, a 19-gate network for 8, and the 0-1 principle." />
+<meta property="og:url" content="https://sortingalgo.com/learn/sorting-networks/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<style>
+.net { display: block; width: 100%; max-width: 440px; height: auto; margin: 16px 0 8px; }
+.net .w { stroke: var(--line); stroke-width: 2; fill: none; }
+.net .g { stroke: var(--primary); stroke-width: 3; fill: none; }
+.net .e { stroke: var(--primary); stroke-width: 10; stroke-linecap: round; fill: none; }
+.net text { fill: var(--muted); font: 11px var(--mono); }
+.lang { font-size: 0.875rem; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sorting networks explained: sort any 8 numbers with 19 comparators","description":"How a sorting network sorts with fixed compare-and-swap gates: a 5-gate network for 4 numbers, a 19-gate network for 8, and the 0-1 principle.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en","url":"https://sortingalgo.com/learn/sorting-networks/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><span><a class="lang" href="/es/learn/sorting-networks/" hreflang="es" lang="es">Español</a> · <a class="top-link" href="/">Open the visualizer</a></span></header>
+<main>
+<article>
+<p class="kicker">Learn · Sorting networks</p>
+<h1>Sorting networks: sorting with a fixed wiring diagram</h1>
+<p class="dek">A sorting network sorts by pushing every list through the same fixed set of compare-and-swap gates, whatever the numbers are. It has no loops and no if-statements, and it never decides what to do next. That is why chips and graphics cards like it.</p>
+<p class="meta">Published 6 December 2026 · SortingAlgo</p>
+
+<aside class="key">
+<p class="key-number">19</p>
+<p><strong>19 compare-and-swap gates</strong> sort any 8 numbers, in 6 layers. Insertion sort needs as few as 7 comparisons on 8 numbers that are already in order and 28 on 8 that are reversed. The network makes 19 either way. That sameness is the whole idea.</p>
+<p class="key-links"><a class="button" href="/race?size=40&amp;input=random&amp;seed=1ka&amp;race=insertion,merge">Watch two real sorts race</a></p>
+</aside>
+
+<section>
+<h2>What a sorting network is</h2>
+<p>Picture the numbers as travelling left to right along horizontal wires, one number per wire. A <strong>comparator</strong> is a vertical bar joining two wires. When two numbers arrive at it, the smaller leaves on the upper wire and the larger on the lower wire. If they were already that way round nothing happens; if not, they swap. That is the entire instruction set.</p>
+<p>Comparators that touch different wires can fire at the same moment, so a network is described by its <strong>size</strong> (how many comparators) and its <strong>depth</strong> (how many layers, which is how many steps a machine with enough hardware would take). The wiring is fixed before any number shows up. An ordinary sort looks at what it has found and picks its next comparison. A network never does, so it is called <em>oblivious</em>.</p>
+</section>
+
+<section>
+<h2>Four numbers, five gates</h2>
+<svg class="net" viewBox="0 0 176 150" role="img" aria-labelledby="n4"><title id="n4">Sorting network for 4 inputs: four wires, five comparators, three layers</title><path class="w" d="M22 24H170M22 58H170M22 92H170M22 126H170"/><text x="0" y="28">1</text><text x="0" y="62">2</text><text x="0" y="96">3</text><text x="0" y="130">4</text><path class="g" d="M40 24V58M40 92V126M78 24V92M100 58V126M138 58V92"/><path class="e" d="M40 24h0M40 58h0M40 92h0M40 126h0M78 24h0M78 92h0M100 58h0M100 126h0M138 58h0M138 92h0"/></svg>
+<p class="scroll-hint">Wires are numbered from the top. Each bar is a comparator.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table id="layers-4">
+<thead><tr><th scope="col">Layer</th><th scope="col">Comparators (wire to wire)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="gate">1–2</span>, <span class="gate">3–4</span></td></tr>
+<tr><th scope="row">2</th><td><span class="gate">1–3</span>, <span class="gate">2–4</span></td></tr>
+<tr><th scope="row">3</th><td><span class="gate">2–3</span></td></tr>
+</tbody></table></div>
+<p>Layer 1 puts each pair in order. Layer 2 compares the two smaller numbers on wire 1 and wire 3, and the two larger on wire 2 and wire 4. The smaller of the two small numbers is the smallest of all four, and the larger of the two large numbers is the largest of all four, so wires 1 and 4 are finished. Only the middle two are unsure, and layer 3 puts them in order. Here are two lists going through it:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Start</th><th scope="col">After layer 1</th><th scope="col">After layer 2</th><th scope="col">After layer 3</th></tr></thead>
+<tbody>
+<tr><th scope="row">3 1 4 2</th><td>1 3 2 4</td><td>1 3 2 4</td><td>1 2 3 4</td></tr>
+<tr><th scope="row">4 3 2 1</th><td>3 4 1 2</td><td>1 2 3 4</td><td>1 2 3 4</td></tr>
+</tbody></table></div>
+<p><strong>Why not four gates?</strong> Each gate either swaps or doesn't, so a network of c gates can rearrange its input in at most 2<sup>c</sup> different ways. Four numbers can arrive in 24 different orders and each needs its own rearrangement to reach the sorted order. Four gates give only 16 ways, five give 32. So 5 is the fewest possible, and this network reaches it.</p>
+</section>
+
+<section>
+<h2>Eight numbers, 19 gates</h2>
+<svg class="net" viewBox="0 0 378 286" role="img" aria-labelledby="n8"><title id="n8">Sorting network for 8 inputs: eight wires, 19 comparators, six layers</title><path class="w" d="M22 24H372M22 58H372M22 92H372M22 126H372M22 160H372M22 194H372M22 228H372M22 262H372"/><text x="0" y="28">1</text><text x="0" y="62">2</text><text x="0" y="96">3</text><text x="0" y="130">4</text><text x="0" y="164">5</text><text x="0" y="198">6</text><text x="0" y="232">7</text><text x="0" y="266">8</text><path class="g" d="M40 24V58M40 92V126M40 160V194M40 228V262M78 24V92M78 160V228M100 58V126M100 194V262M138 58V92M138 194V228M176 24V160M198 58V194M220 92V228M242 126V262M280 92V160M302 126V194M340 58V92M340 126V160M340 194V228"/><path class="e" d="M40 24h0M40 58h0M40 92h0M40 126h0M40 160h0M40 194h0M40 228h0M40 262h0M78 24h0M78 92h0M78 160h0M78 228h0M100 58h0M100 126h0M100 194h0M100 262h0M138 58h0M138 92h0M138 194h0M138 228h0M176 24h0M176 160h0M198 58h0M198 194h0M220 92h0M220 228h0M242 126h0M242 262h0M280 92h0M280 160h0M302 126h0M302 194h0M340 58h0M340 92h0M340 126h0M340 160h0M340 194h0M340 228h0"/></svg>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table id="layers-8">
+<thead><tr><th scope="col">Layer</th><th scope="col">Comparators (wire to wire)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="gate">1–2</span>, <span class="gate">3–4</span>, <span class="gate">5–6</span>, <span class="gate">7–8</span></td></tr>
+<tr><th scope="row">2</th><td><span class="gate">1–3</span>, <span class="gate">2–4</span>, <span class="gate">5–7</span>, <span class="gate">6–8</span></td></tr>
+<tr><th scope="row">3</th><td><span class="gate">2–3</span>, <span class="gate">6–7</span></td></tr>
+<tr><th scope="row">4</th><td><span class="gate">1–5</span>, <span class="gate">2–6</span>, <span class="gate">3–7</span>, <span class="gate">4–8</span></td></tr>
+<tr><th scope="row">5</th><td><span class="gate">3–5</span>, <span class="gate">4–6</span></td></tr>
+<tr><th scope="row">6</th><td><span class="gate">2–3</span>, <span class="gate">4–5</span>, <span class="gate">6–7</span></td></tr>
+</tbody></table></div>
+<p>This is Ken Batcher's <em>odd-even merge sort</em> from 1968. It works like merge sort drawn as hardware: layers 1 to 3 sort each half of the wires, and layers 4 to 6 merge the two sorted halves. Eight is where the idea gets interesting, because the number of ways to arrange eight numbers is 40,320, yet nineteen yes-or-no gates are enough to undo every one of them.</p>
+<p>Here is how small the best known networks are for the first few sizes. All of these are the smallest possible, and so is their depth.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Inputs</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fewest comparators</th><td>1</td><td>3</td><td>5</td><td>9</td><td>12</td><td>16</td><td>19</td></tr>
+<tr><th scope="row">Fewest layers</th><td>1</td><td>3</td><td>3</td><td>5</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><th scope="row">Counting floor (log<sub>2</sub> n!, rounded up)</th><td>1</td><td>3</td><td>5</td><td>7</td><td>10</td><td>13</td><td>16</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe sideways for every size.</p>
+<p>The last row is the argument from the four-number case: you can't use fewer than log<sub>2</sub> of the number of orders. For 5 to 8 inputs the real answer sits above that floor, which shows that the floor isn't the whole story.</p>
+</section>
+
+<section>
+<h2>You only need to test zeros and ones</h2>
+<p>How do you know a network works? Testing every order of 8 numbers means 40,320 lists; for 16 numbers it is more than 20 trillion. The <strong>0-1 principle</strong> says a network sorts every list of numbers if and only if it sorts every list made only of 0s and 1s. That is 256 lists for 8 inputs and 65,536 for 16.</p>
+<p>The reason is that a comparator only asks which of two numbers is larger. Pick a threshold and turn every number at or above it into a 1 and everything below into a 0. The gates make the same swaps on the 0-1 list as they do on the real one. So if the network ever left some list out of order, choosing the threshold between two numbers that ended up the wrong way round would give a 0-1 list that fails too.</p>
+</section>
+
+<section>
+<h2>Why use one, and what it costs</h2>
+<p>Because the sequence of gates never depends on the data, every gate in a layer can run at the same time, which suits hardware, graphics cards and the vector instructions in a processor. There are no unpredictable branches to slow a processor down, and the running time doesn't change with the values, which matters when timing must not leak anything about the data. Sorting libraries and vectorised sort routines use small networks like these for short stretches of data.</p>
+<p>The price is that a network is built for one size, and the number of gates grows quickly. Here is how a few constructions compare:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Construction</th><th scope="col">8 inputs</th><th scope="col">16 inputs</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bubble or insertion sort drawn as a network (n(n − 1)/2)</th><td>28</td><td>120</td></tr>
+<tr><th scope="row">Batcher's bitonic sort</th><td>24</td><td>80</td></tr>
+<tr><th scope="row">Batcher's odd-even merge sort</th><td>19</td><td>63</td></tr>
+<tr><th scope="row">Best known</th><td>19</td><td>60</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Comparators. Swipe sideways for every column.</p>
+<p>Nobody has proved that 60 is the fewest for 16 inputs. In 1983 Ajtai, Komlós and Szemerédi showed that networks with about n log n gates exist for every n, which matches what comparison sorting needs in theory, but their construction has constants so large that it is never used in practice.</p>
+<p>Compare this with the sorts in the visualizer, which choose each comparison from what they have seen so far. That is why <a href="/insertion-sort">insertion sort</a> does 7 comparisons on 8 sorted numbers and 28 on 8 reversed ones, and why <a href="/merge-sort">merge sort</a>, the idea behind Batcher's network, can finish early where a network can't. To see what the counts do as lists grow, read <a href="/data/how-much-work/">how much work each sort does</a> and <a href="/data/big-o-by-counting/">how to work out big-O by counting</a>.</p>
+</section>
+
+<section class="method">
+<h2>How we checked</h2>
+<ul>
+<li>We wrote both networks out as lists of comparators and ran each on all 2<sup>n</sup> lists of 0s and 1s, and on every ordering of 4 and of 8 different numbers. Both sort every one. Removing any single comparator from either network makes it fail, so none is wasted.</li>
+<li>The four-number traces are those two runs, step by step. Insertion sort's 7 and 28 comparisons count every comparison the algorithm makes, the same rule the site's data pages use.</li>
+<li>The bitonic and odd-even counts (24 and 19 for 8 inputs, 80 and 63 for 16) come from building each of Batcher's constructions and counting. The sizes of the best known networks are from Donald Knuth, <em>The Art of Computer Programming</em>, volume 3, section 5.3.4, and later computer-aided results; the 60-comparator network for 16 inputs is Milton Green's.</li>
+<li>Sources: K. E. Batcher, “Sorting networks and their applications”, AFIPS Spring Joint Computer Conference, 1968. M. Ajtai, J. Komlós and E. Szemerédi, “An O(n log n) sorting network”, STOC 1983.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using this page</h2>
+<p>You're welcome to quote, draw from or republish anything here. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/learn/sorting-networks/">https://sortingalgo.com/learn/sorting-networks/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/learn/binary-search/">Binary search</a> · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/es/learn/sorting-networks/" hreflang="es" lang="es">Esta página en español</a></footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redes de ordenamiento (sorting networks): ordena 8 números con 19 comparadores · SortingAlgo</title>
+<meta name="description" content="Cómo ordena una red de ordenamiento con compuertas fijas de comparar e intercambiar: una red de 5 compuertas para 4 números, una de 19 para 8 y el principio 0-1." />
+<link rel="canonical" href="https://sortingalgo.com/es/learn/sorting-networks/" />
+<link rel="alternate" hreflang="en" href="https://sortingalgo.com/learn/sorting-networks/" />
+<link rel="alternate" hreflang="es" href="https://sortingalgo.com/es/learn/sorting-networks/" />
+<link rel="alternate" hreflang="x-default" href="https://sortingalgo.com/learn/sorting-networks/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:locale" content="es" />
+<meta property="og:title" content="Redes de ordenamiento (sorting networks): ordena 8 números con 19 comparadores" />
+<meta property="og:description" content="Cómo ordena una red de ordenamiento con compuertas fijas de comparar e intercambiar: una red de 5 compuertas para 4 números, una de 19 para 8 y el principio 0-1." />
+<meta property="og:url" content="https://sortingalgo.com/es/learn/sorting-networks/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<style>
+.net { display: block; width: 100%; max-width: 440px; height: auto; margin: 16px 0 8px; }
+.net .w { stroke: var(--line); stroke-width: 2; fill: none; }
+.net .g { stroke: var(--primary); stroke-width: 3; fill: none; }
+.net .e { stroke: var(--primary); stroke-width: 10; stroke-linecap: round; fill: none; }
+.net text { fill: var(--muted); font: 11px var(--mono); }
+.lang { font-size: 0.875rem; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Redes de ordenamiento (sorting networks): ordena 8 números con 19 comparadores","description":"Cómo ordena una red de ordenamiento con compuertas fijas de comparar e intercambiar: una red de 5 compuertas para 4 números, una de 19 para 8 y el principio 0-1.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"es","url":"https://sortingalgo.com/es/learn/sorting-networks/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/es">SortingAlgo</a><span><a class="lang" href="/learn/sorting-networks/" hreflang="en" lang="en">English</a> · <a class="top-link" href="/es">Abrir el visualizador</a></span></header>
+<main>
+<article>
+<p class="kicker">Aprende · Redes de ordenamiento</p>
+<h1>Redes de ordenamiento (sorting networks): ordenar con un esquema de cables fijo</h1>
+<p class="dek">Una red de ordenamiento ordena pasando toda lista por el mismo conjunto fijo de compuertas de comparar e intercambiar, sean cuales sean los números. No tiene bucles ni condicionales, y nunca decide qué hacer después. Por eso les gusta a los chips y a las tarjetas gráficas.</p>
+<p class="meta">Publicado el 6 de diciembre de 2026 · SortingAlgo</p>
+
+<aside class="key">
+<p class="key-number">19</p>
+<p><strong>19 compuertas de comparar e intercambiar</strong> ordenan cualquier lista de 8 números, en 6 capas. El ordenamiento por inserción necesita solo 7 comparaciones con 8 números que ya están en orden y 28 con 8 en orden inverso. La red hace 19 en ambos casos. Esa igualdad es la idea entera.</p>
+<p class="key-links"><a class="button" href="/es/race?size=40&amp;input=random&amp;seed=1ka&amp;race=insertion,merge">Mira competir dos ordenamientos reales</a></p>
+</aside>
+
+<section>
+<h2>Qué es una red de ordenamiento</h2>
+<p>Imagina los números viajando de izquierda a derecha por cables horizontales, un número por cable. Un <strong>comparador</strong> es una barra vertical que une dos cables. Cuando llegan dos números, el menor sale por el cable de arriba y el mayor por el de abajo. Si ya estaban así, no pasa nada; si no, se intercambian. Ese es todo el conjunto de instrucciones.</p>
+<p>Los comparadores que tocan cables distintos pueden actuar a la vez, así que una red se describe por su <strong>tamaño</strong> (cuántos comparadores) y su <strong>profundidad</strong> (cuántas capas, es decir, cuántos pasos daría una máquina con suficiente hardware). El cableado queda fijado antes de que llegue ningún número. Un ordenamiento corriente mira lo que ha encontrado y elige su siguiente comparación. Una red nunca lo hace, y por eso se dice que es <em>oblivious</em> (ciega a los datos).</p>
+</section>
+
+<section>
+<h2>Cuatro números, cinco compuertas</h2>
+<svg class="net" viewBox="0 0 176 150" role="img" aria-labelledby="n4"><title id="n4">Red de ordenamiento para 4 entradas: cuatro cables, cinco comparadores, tres capas</title><path class="w" d="M22 24H170M22 58H170M22 92H170M22 126H170"/><text x="0" y="28">1</text><text x="0" y="62">2</text><text x="0" y="96">3</text><text x="0" y="130">4</text><path class="g" d="M40 24V58M40 92V126M78 24V92M100 58V126M138 58V92"/><path class="e" d="M40 24h0M40 58h0M40 92h0M40 126h0M78 24h0M78 92h0M100 58h0M100 126h0M138 58h0M138 92h0"/></svg>
+<p class="scroll-hint">Los cables se numeran desde arriba. Cada barra es un comparador.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla, se desplaza hacia los lados"><table id="layers-4">
+<thead><tr><th scope="col">Capa</th><th scope="col">Comparadores (de cable a cable)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="gate">1–2</span>, <span class="gate">3–4</span></td></tr>
+<tr><th scope="row">2</th><td><span class="gate">1–3</span>, <span class="gate">2–4</span></td></tr>
+<tr><th scope="row">3</th><td><span class="gate">2–3</span></td></tr>
+</tbody></table></div>
+<p>La capa 1 pone en orden cada pareja. La capa 2 compara los dos menores, en los cables 1 y 3, y los dos mayores, en los cables 2 y 4. El menor de los dos menores es el más pequeño de los cuatro, y el mayor de los dos mayores es el más grande de los cuatro, así que los cables 1 y 4 quedan terminados. Solo los dos del medio están en duda, y la capa 3 los ordena. Así pasan dos listas por la red:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla, se desplaza hacia los lados"><table>
+<thead><tr><th scope="col">Inicio</th><th scope="col">Tras la capa 1</th><th scope="col">Tras la capa 2</th><th scope="col">Tras la capa 3</th></tr></thead>
+<tbody>
+<tr><th scope="row">3 1 4 2</th><td>1 3 2 4</td><td>1 3 2 4</td><td>1 2 3 4</td></tr>
+<tr><th scope="row">4 3 2 1</th><td>3 4 1 2</td><td>1 2 3 4</td><td>1 2 3 4</td></tr>
+</tbody></table></div>
+<p><strong>¿Por qué no cuatro compuertas?</strong> Cada compuerta intercambia o no, así que una red de c compuertas puede reordenar su entrada de a lo sumo 2<sup>c</sup> maneras distintas. Cuatro números pueden llegar en 24 órdenes distintos, y cada uno necesita su propio reordenamiento para llegar al orden correcto. Cuatro compuertas dan solo 16 maneras; cinco dan 32. Por tanto 5 es lo mínimo, y esta red lo alcanza.</p>
+</section>
+
+<section>
+<h2>Ocho números, 19 compuertas</h2>
+<svg class="net" viewBox="0 0 378 286" role="img" aria-labelledby="n8"><title id="n8">Red de ordenamiento para 8 entradas: ocho cables, 19 comparadores, seis capas</title><path class="w" d="M22 24H372M22 58H372M22 92H372M22 126H372M22 160H372M22 194H372M22 228H372M22 262H372"/><text x="0" y="28">1</text><text x="0" y="62">2</text><text x="0" y="96">3</text><text x="0" y="130">4</text><text x="0" y="164">5</text><text x="0" y="198">6</text><text x="0" y="232">7</text><text x="0" y="266">8</text><path class="g" d="M40 24V58M40 92V126M40 160V194M40 228V262M78 24V92M78 160V228M100 58V126M100 194V262M138 58V92M138 194V228M176 24V160M198 58V194M220 92V228M242 126V262M280 92V160M302 126V194M340 58V92M340 126V160M340 194V228"/><path class="e" d="M40 24h0M40 58h0M40 92h0M40 126h0M40 160h0M40 194h0M40 228h0M40 262h0M78 24h0M78 92h0M78 160h0M78 228h0M100 58h0M100 126h0M100 194h0M100 262h0M138 58h0M138 92h0M138 194h0M138 228h0M176 24h0M176 160h0M198 58h0M198 194h0M220 92h0M220 228h0M242 126h0M242 262h0M280 92h0M280 160h0M302 126h0M302 194h0M340 58h0M340 92h0M340 126h0M340 160h0M340 194h0M340 228h0"/></svg>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla, se desplaza hacia los lados"><table id="layers-8">
+<thead><tr><th scope="col">Capa</th><th scope="col">Comparadores (de cable a cable)</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><span class="gate">1–2</span>, <span class="gate">3–4</span>, <span class="gate">5–6</span>, <span class="gate">7–8</span></td></tr>
+<tr><th scope="row">2</th><td><span class="gate">1–3</span>, <span class="gate">2–4</span>, <span class="gate">5–7</span>, <span class="gate">6–8</span></td></tr>
+<tr><th scope="row">3</th><td><span class="gate">2–3</span>, <span class="gate">6–7</span></td></tr>
+<tr><th scope="row">4</th><td><span class="gate">1–5</span>, <span class="gate">2–6</span>, <span class="gate">3–7</span>, <span class="gate">4–8</span></td></tr>
+<tr><th scope="row">5</th><td><span class="gate">3–5</span>, <span class="gate">4–6</span></td></tr>
+<tr><th scope="row">6</th><td><span class="gate">2–3</span>, <span class="gate">4–5</span>, <span class="gate">6–7</span></td></tr>
+</tbody></table></div>
+<p>Es el <em>odd-even merge sort</em> (ordenamiento por mezcla par-impar) de Ken Batcher, de 1968. Funciona como el ordenamiento por mezcla dibujado como hardware: las capas 1 a 3 ordenan cada mitad de los cables y las capas 4 a 6 mezclan las dos mitades ya ordenadas. Con ocho la idea se vuelve interesante, porque ocho números pueden llegar de 40.320 maneras y, aun así, diecinueve compuertas de sí o no bastan para deshacerlas todas.</p>
+<p>Así de pequeñas son las mejores redes conocidas para los primeros tamaños. Todas son las más pequeñas posibles, y lo mismo ocurre con su profundidad.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla, se desplaza hacia los lados"><table>
+<thead><tr><th scope="col">Entradas</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+<tbody>
+<tr><th scope="row">Menos comparadores</th><td>1</td><td>3</td><td>5</td><td>9</td><td>12</td><td>16</td><td>19</td></tr>
+<tr><th scope="row">Menos capas</th><td>1</td><td>3</td><td>3</td><td>5</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><th scope="row">Cota por conteo (log<sub>2</sub> n!, redondeado hacia arriba)</th><td>1</td><td>3</td><td>5</td><td>7</td><td>10</td><td>13</td><td>16</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Desliza hacia los lados para ver todos los tamaños.</p>
+<p>La última fila es el argumento del caso de cuatro números: no se puede usar menos que el log<sub>2</sub> de la cantidad de órdenes posibles. Para 5 a 8 entradas la respuesta real queda por encima de esa cota, lo que muestra que la cota no lo cuenta todo.</p>
+</section>
+
+<section>
+<h2>Basta con probar ceros y unos</h2>
+<p>¿Cómo sabes que una red funciona? Probar todos los órdenes de 8 números son 40.320 listas; con 16 números son más de 20 billones. El <strong>principio 0-1</strong> dice que una red ordena toda lista de números si y solo si ordena toda lista formada solo por 0 y 1. Eso son 256 listas para 8 entradas y 65.536 para 16.</p>
+<p>La razón es que un comparador solo pregunta cuál de dos números es mayor. Elige un umbral y convierte en 1 cada número igual o mayor que él y en 0 cada número menor. Las compuertas hacen los mismos intercambios con la lista de 0 y 1 que con la lista real. Así que, si la red dejara alguna lista desordenada, elegir el umbral entre dos números que quedaron al revés daría también una lista de 0 y 1 que falla.</p>
+</section>
+
+<section>
+<h2>Para qué sirve una red y qué cuesta</h2>
+<p>Como la secuencia de compuertas nunca depende de los datos, todas las compuertas de una capa pueden actuar a la vez, lo que encaja con el hardware, las tarjetas gráficas y las instrucciones vectoriales de un procesador. No hay saltos impredecibles que frenen al procesador, y el tiempo no cambia con los valores, algo importante cuando el tiempo no debe revelar nada sobre los datos. Algunas bibliotecas de ordenamiento y rutinas vectorizadas usan pequeñas redes como estas para tramos cortos de datos.</p>
+<p>El precio es que una red se construye para un solo tamaño y la cantidad de compuertas crece rápido. Así se comparan algunas construcciones:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla, se desplaza hacia los lados"><table>
+<thead><tr><th scope="col">Construcción</th><th scope="col">8 entradas</th><th scope="col">16 entradas</th></tr></thead>
+<tbody>
+<tr><th scope="row">Burbuja o inserción dibujados como red (n(n − 1)/2)</th><td>28</td><td>120</td></tr>
+<tr><th scope="row">Ordenamiento bitónico de Batcher</th><td>24</td><td>80</td></tr>
+<tr><th scope="row">Ordenamiento por mezcla par-impar de Batcher</th><td>19</td><td>63</td></tr>
+<tr><th scope="row">La mejor conocida</th><td>19</td><td>60</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Comparadores. Desliza hacia los lados para ver todas las columnas.</p>
+<p>Nadie ha demostrado que 60 sea el mínimo para 16 entradas. En 1983, Ajtai, Komlós y Szemerédi demostraron que existen redes con unas n log n compuertas para todo n, lo que coincide con lo que la teoría exige al ordenar por comparaciones, pero su construcción tiene constantes tan enormes que nunca se usa en la práctica.</p>
+<p>Compáralo con los ordenamientos del visualizador, que eligen cada comparación según lo que han visto hasta ese momento. Por eso el <a href="/es/insertion-sort">ordenamiento por inserción</a> hace 7 comparaciones con 8 números ordenados y 28 con 8 en orden inverso, y por eso el <a href="/es/merge-sort">ordenamiento por mezcla</a>, la idea detrás de la red de Batcher, puede terminar antes donde una red no puede. Para ver qué hacen los conteos cuando las listas crecen, lee <a href="/data/how-much-work/">cuánto trabajo hace cada ordenamiento</a> (en inglés) y <a href="/data/big-o-by-counting/">cómo calcular big-O contando</a> (en inglés).</p>
+</section>
+
+<section class="method">
+<h2>Cómo lo comprobamos</h2>
+<ul>
+<li>Escribimos las dos redes como listas de comparadores y probamos cada una con las 2<sup>n</sup> listas de 0 y 1, y con todos los órdenes posibles de 4 y de 8 números distintos. Las dos ordenan todos. Quitar cualquier comparador de cualquiera de las dos redes hace que falle, así que ninguno sobra.</li>
+<li>Los recorridos de cuatro números son esas dos ejecuciones, paso a paso. Las 7 y 28 comparaciones del ordenamiento por inserción cuentan todas las comparaciones que hace el algoritmo, con la misma regla que usan las páginas de datos del sitio.</li>
+<li>Las cantidades del bitónico y del par-impar (24 y 19 para 8 entradas, 80 y 63 para 16) salen de construir cada una de las construcciones de Batcher y contar. Los tamaños de las mejores redes conocidas vienen de Donald Knuth, <em>The Art of Computer Programming</em>, volumen 3, sección 5.3.4, y de resultados posteriores obtenidos con ordenador; la red de 60 comparadores para 16 entradas es de Milton Green.</li>
+<li>Fuentes: K. E. Batcher, «Sorting networks and their applications», AFIPS Spring Joint Computer Conference, 1968. M. Ajtai, J. Komlós y E. Szemerédi, «An O(n log n) sorting network», STOC 1983.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Cómo usar esta página</h2>
+<p>Puedes citar, dibujar a partir de esta página o republicar lo que quieras. Menciona a <strong>SortingAlgo</strong> y enlaza a esta página:<br /><a href="https://sortingalgo.com/es/learn/sorting-networks/">https://sortingalgo.com/es/learn/sorting-networks/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/es">SortingAlgo</a> · gratis, sin registro · <a href="/es/learn/binary-search/">Búsqueda binaria</a> · <a href="/data/how-much-work/">Cuánto trabajo hace cada ordenamiento (en inglés)</a> · <a href="/data/big-o-by-counting/">Calcular big-O contando (en inglés)</a> · <a href="/learn/sorting-networks/" hreflang="en" lang="en">This page in English</a></footer>
+</body>
+</html>

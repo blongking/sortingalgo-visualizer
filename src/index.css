@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  /* A small nudge downwards, for the "more below" hint. */
+  --animate-nudge: nudge 2.4s ease-in-out infinite;
+  @keyframes nudge {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(3px);
+    }
+  }
+
+  /*
+    Type: Instrument Sans for everything that is words, mono for anything that
+    is data (counts, steps, speed, sizes, pseudocode).
+    Scale: 12 (xs) · 14 (sm) · 16 (base) · 20 (xl) · 32 (display). Weights: 400 and 600.
+    Spacing: 4 · 8 · 12 · 16 · 24 · 40 (Tailwind 1 · 2 · 3 · 4 · 6 · 10).
+    Shape: controls are pills (rounded-full), floating surfaces are rounded-3xl.
+  */
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-display: 2rem;
+  --text-display--line-height: 1.15;
+
+  /* The stage is near black; color is kept for the data (bars and highlights). */
+  --color-background: #0b0f0d;
+  --color-foreground: #e9eeeb;
+  /* Floating surfaces (dock, cards, menus) and their hairline edge. */
+  --color-surface: #121915;
+  --color-edge: #2c3a33;
+  /* Hover and selected fills. */
+  --color-accent: #1f2b25;
+  --color-primary: #3ecf8e;
+  /* Light enough to read on the dark stage (6.6:1 on background). */
+  --color-secondary: #b07cff;
+  --color-tertiary: #ffd700;
+  /* Control borders and slider tracks: 3:1 or more on background and surface. */
+  --color-line: #56695f;
+  /* Bars outside the range being worked on: recede without turning grey. */
+  --color-dim: #6c7d75;
+  /* Canvas only: plain bars, callout text and the outline on compared bars. */
+  --color-bar: #d9dfdb;
+  --color-muted: #8fa39a;
+  --color-outline: #ffffff;
+  /* Canvas only: the ring on the grid cell being looked at, a dark stroke inside a light one,
+     so one of them stands out on any cell. */
+  --color-ring-inner: #0b0f0d;
+  --color-ring-outer: #ffffff;
+  /* Pathfinding: mud cells (cost more to cross). */
+  --color-mud: #6e5a3b;
+  /* Backtracking: a square a queen already attacks. */
+  --color-conflict: #ff6b6b;
+  /* Colour by value (the Rainbow palette): low values at the first stop, high at the last.
+     Only the Rainbow palette uses them; state colours stay the default (UX.md rule 6).
+     Tuned so no tenth of the range reads as one colour with any colour blindness (src/canvas/rainbow.test.ts). */
+  --color-rainbow-1: #e2474b;
+  --color-rainbow-2: #ee8627;
+  --color-rainbow-3: #f2dc6e;
+  --color-rainbow-4: #9af0bd;
+  --color-rainbow-5: #5bc1f6;
+  --color-rainbow-6: #9f75ee;
+  /* Dims the page behind a modal sheet, drawer, dialog or the tour (UX.md rule 13). */
+  --color-scrim: rgb(0 0 0 / 0.55);
+  --shadow-dock: 0 20px 60px rgb(0 0 0 / 0.5);
+}
+
+/*
+  Light theme, after the "Blueprint" direction: navy ink on paper with a faint
+  grid, orange for what's being compared, teal for what's in place.
+  Same token names, so every component follows without changes.
+*/
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #f2f5f9;
+  /* Dark enough that text at 60% opacity (hints, counts) still reads at 4.5:1 on white and on the paper. */
+  --color-foreground: #0a1830;
+  --color-surface: #ffffff;
+  --color-edge: #cfd8e5;
+  --color-accent: #e4eaf3;
+  /* Teal and orange at 4.5:1 or more on the paper, as text and behind paper-coloured text. */
+  --color-primary: #0f7a6a;
+  --color-secondary: #c2410c;
+  --color-tertiary: #5b6cff;
+  --color-line: #8494ad;
+  --color-dim: #b9c4d4;
+  --color-bar: #2c4166;
+  --color-muted: #5b6f8f;
+  --color-outline: #13294b;
+  --color-ring-inner: #0a1830;
+  --color-ring-outer: #ffffff;
+  --color-mud: #cdb88f;
+  --color-conflict: #d42c2c;
+  --color-rainbow-1: #a50002;
+  --color-rainbow-2: #c44a00;
+  --color-rainbow-3: #c29530;
+  --color-rainbow-4: #5fb07a;
+  --color-rainbow-5: #4f8ff5;
+  --color-rainbow-6: #7748dc;
+  --color-scrim: rgb(0 0 0 / 0.36);
+  --shadow-dock: 0 12px 40px rgb(19 41 75 / 0.12);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* The whole page, edge to edge, so wide screens have no differently colored sides. */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    linear-gradient(rgb(19 41 75 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(19 41 75 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* In-page links (the landing's "Modules") and PageLink's scroll to the top of a new page
+   glide there, or jump when motion is reduced (#90). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+  Touch targets (UX.md): on touch screens every control can be tapped across at least 44×44 px,
+  without changing how it looks. Desktop (a fine pointer) is untouched.
+*/
+
+/* An invisible hit area centred on the element. The element needs a position (relative, absolute…). */
+@utility tap-target {
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/* On a list of links: each row is at least 44px tall, and its link covers the whole row. */
+@utility tap-rows {
+  @media (pointer: coarse) {
+    & > li {
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-height: 44px;
+    }
+    & > li a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+graph,nodes_v,edges_e,nodes_taken,edges_looked_at,total_steps
+chain,10,9,10,9,19
+chain,20,19,20,19,39
+chain,40,39,40,39,79
+chain,80,79,80,79,159
+three,10,24,10,24,34
+three,20,54,20,54,74
+three,40,114,40,114,154
+three,80,234,80,234,314
+all,10,45,10,45,55
+all,20,190,20,190,210
+all,40,780,40,780,820
+all,80,3160,80,3160,3240

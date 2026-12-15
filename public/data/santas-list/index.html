@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How long would it take to sort Santa's list? Bubble sort: 92 years. Merge sort: 75 seconds · SortingAlgo</title>
+<meta name="description" content="There are about 2.4 billion children in the world. Putting their names in order with bubble sort would take a fast computer about 92 years. Merge sort does it in about 75 seconds." />
+<link rel="canonical" href="https://sortingalgo.com/data/santas-list/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="How long would it take to sort Santa's list? Bubble sort: 92 years. Merge sort: 75 seconds" />
+<meta property="og:description" content="There are about 2.4 billion children in the world. Putting their names in order with bubble sort would take a fast computer about 92 years. Merge sort does it in about 75 seconds." />
+<meta property="og:url" content="https://sortingalgo.com/data/santas-list/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How long would it take to sort Santa's list?","description":"There are about 2.4 billion children in the world. Putting their names in order with bubble sort would take a fast computer about 92 years. Merge sort does it in about 75 seconds.","datePublished":"2026-11-12","url":"https://sortingalgo.com/data/santas-list/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Data · Christmas</p>
+<h1>How long would it take to sort Santa's list?</h1>
+<p class="dek">There are about 2.4 billion children in the world. Before Santa can check his list twice, he has to put it in order. Which sorting algorithm he picks decides whether that takes a minute or a lifetime.</p>
+<p class="meta">Published 12 November 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">92 years</p>
+<p>A computer doing a billion comparisons a second would need about <strong>92 years</strong> to sort 2.4 billion names with <strong>bubble sort</strong>. With <strong>merge sort</strong>, the same computer is done in about <strong>75 seconds</strong>.</p>
+<p class="key-links"><a class="button" href="/race?size=200&input=random&seed=1ka&race=bubble,merge">Race bubble sort against merge sort</a><a class="button ghost" href="/data/santas-list/santas-list.csv" download>Download the numbers (CSV)</a></p>
+</aside>
+
+<section>
+<h2>The list</h2>
+<p>The United Nations estimates there were <strong>2.41 billion</strong> children under 18 in the world in 2025. That's the length of the list: one name per child.</p>
+</section>
+
+<section>
+<h2>The two ways to sort it</h2>
+<p><strong>Bubble sort</strong> walks down the list comparing neighbours and swapping any that are the wrong way round, over and over, until a whole pass makes no swaps. On a jumbled list it ends up comparing almost every pair of names: about n × (n − 1) ÷ 2 comparisons for a list of n names. For Santa's list that is <strong>2.9 quintillion</strong> comparisons (a 29 followed by 17 zeros).</p>
+<p><strong>Merge sort</strong> splits the list in half, sorts each half, then merges the two sorted halves, which only takes one pass. Repeat the halving and it needs at most about n × log₂ n comparisons. For Santa's list that is about <strong>75 billion</strong>: some 39 million times fewer.</p>
+<figure class="chart">
+  <figcaption>Time to sort 2.4 billion names</figcaption>
+  <ol class="bars">
+    <li class="hi"><span class="bar-label">Bubble sort, computer</span><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span><span class="bar-value">92 years</span></li>
+    <li><span class="bar-label">Merge sort, computer</span><span class="bar-track"><span class="bar-fill" style="width:0.60%"></span></span><span class="bar-value">75 seconds</span></li>
+  </ol>
+  <p class="chart-unit">Computer: one billion comparisons per second. The merge sort bar is there; it is just 39 million times shorter.</p>
+</figure>
+</section>
+
+<section>
+<h2>What if the elves sort it by hand?</h2>
+<p>At one comparison per second, without a break, merge sort would take the elves about <strong>2,379 years</strong>. Bubble sort would take about <strong>92 billion years</strong>.</p>
+<p>And to finish a bubble sort between 1 and 24 December, Santa would need to make <strong>1.4 trillion comparisons every second</strong>.</p>
+</section>
+
+<section>
+<h2>We checked the maths on real runs</h2>
+<p>The formulas above are the textbook counts. We ran both algorithms on the same random lists in the SortingAlgo engine to check the gap really grows the way they say:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Names</th><th scope="col">Bubble sort comparisons</th><th scope="col">Merge sort comparisons</th><th scope="col">Bubble ÷ merge</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/race?size=10&input=random&seed=1ka&race=bubble,merge">10</a></th><td>45</td><td>23</td><td>2.0×</td></tr>
+<tr><th scope="row"><a href="/race?size=20&input=random&seed=1ka&race=bubble,merge">20</a></th><td>190</td><td>64</td><td>3.0×</td></tr>
+<tr><th scope="row"><a href="/race?size=40&input=random&seed=1ka&race=bubble,merge">40</a></th><td>744</td><td>163</td><td>4.6×</td></tr>
+<tr><th scope="row"><a href="/race?size=100&input=random&seed=1ka&race=bubble,merge">100</a></th><td>4,884</td><td>548</td><td>8.9×</td></tr>
+<tr><th scope="row"><a href="/race?size=200&input=random&seed=1ka&race=bubble,merge">200</a></th><td>19,764</td><td>1,282</td><td>15.4×</td></tr>
+<tr><th scope="row">400</th><td>79,629</td><td>2,973</td><td>26.8×</td></tr>
+</tbody>
+</table></div>
+<p>At 10 names bubble sort makes about 2 times as many comparisons as merge sort. At 400 it makes 27 times as many, and the gap keeps widening as the list grows. Tap a size to watch that race (up to 200, the most a phone shows).</p>
+</section>
+
+<section class="method">
+<h2>How we worked it out</h2>
+<ul>
+<li>List length: 2,409,000,000 children under 18 in 2025, from the <a href="https://population.un.org/wpp/">UN World Population Prospects 2024</a> (medium variant).</li>
+<li>Bubble sort: n(n − 1)/2 comparisons, which is what it makes on a reversed list and very nearly what it makes on a shuffled one (our 200-name run: 19,764 of a possible 19,900).</li>
+<li>Merge sort: n × log₂ n, an upper bound. Real runs use a little less (our 200-name run: 1,282, against 1,529 from the formula), so 75 seconds is generous.</li>
+<li>Speed: one billion comparisons per second is a round figure for one modern processor core, chosen to keep the arithmetic easy. A faster machine shortens both times by the same factor; the 39-million-fold gap stays.</li>
+<li>A year is 365.25 days. Comparisons only: we ignore the time to move names, which would add to both.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/santas-list/">https://sortingalgo.com/data/santas-list/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why no comparison sort can beat n log n, shown by counting every ordering · SortingAlgo</title>
+<meta name="description" content="A comparison sort must tell apart all n! orderings, and each comparison gives one yes-or-no answer, so it needs at least log₂(n!) comparisons. Checked against every ordering of up to 9 values." />
+<link rel="canonical" href="https://sortingalgo.com/data/n-log-n-floor/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Why no comparison sort can beat n log n, shown by counting every ordering" />
+<meta property="og:description" content="A comparison sort must tell apart all n! orderings, and each comparison gives one yes-or-no answer, so it needs at least log₂(n!) comparisons. Checked against every ordering of up to 9 values." />
+<meta property="og:url" content="https://sortingalgo.com/data/n-log-n-floor/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why no comparison sort can beat n log n, shown by counting every ordering","description":"A comparison sort must tell apart all n! orderings, and each comparison gives one yes-or-no answer, so it needs at least log₂(n!) comparisons. Checked against every ordering of up to 9 values.","datePublished":"2026-12-14","url":"https://sortingalgo.com/data/n-log-n-floor/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Explainer · Lower bounds</p>
+<h1>Why no comparison sort can beat n log n, shown by counting every ordering</h1>
+<p class="dek">People ask what would have happened if nobody had found a sort faster than O(n²). The surprise is that the O(n log n) floor isn't a record nobody has beaten yet: it is a counting argument, and you can check it by running every ordering of a short list.</p>
+<p class="meta">Published 14 December 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">19 comparisons</p>
+<p>Nine values can be in 362,880 different orders. A comparison has two answers, so to tell the orders apart a sort needs at least <strong>19</strong> comparisons in its worst case. Merge sort's worst case, over all 362,880 orders, is <strong>21</strong>. Insertion sort's is <strong>36</strong>.</p>
+<p class="key-links"><a class="button" href="/race?size=40&input=random&seed=1ka&race=merge,insertion">Race merge and insertion sort</a><a class="button ghost" href="/data/n-log-n-floor/n-log-n-floor.csv" download>Download the counts (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. The argument</h2>
+<p>A <strong>comparison sort</strong> learns about the list only by asking "is this value bigger than that one?" It never looks inside the values. Suppose the list has n different values. They could be in any of <strong>n!</strong> orders (3 × 2 × 1 = 6 for three values), and the sort has to end up knowing which one it was, because each order needs a different rearrangement.</p>
+<p>Each comparison has two possible answers. Draw the sort as a tree: every question is a fork, every ending is one ordering. A tree with k levels has at most 2<sup>k</sup> endings, and there must be at least n! of them, so 2<sup>k</sup> ≥ n!, which means <strong>k ≥ log₂(n!)</strong>. For some orders, the sort has to ask at least that many questions.</p>
+<p>How big is log₂(n!)? It's log₂ 1 + log₂ 2 + … + log₂ n, and the biggest half of those terms are each at least log₂(n/2). So it's at least (n/2)·log₂(n/2): the same growth as n log n. That is the whole proof. Nobody has failed to find a faster comparison sort; none can exist.</p>
+</section>
+
+<section>
+<h2>2. Checking it on every ordering</h2>
+<p>For 3 to 9 values the build script ran the site's merge sort and insertion sort on <strong>every</strong> ordering and kept the largest and average number of comparisons. Neither can go below log₂(n!), and neither does.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Values (n)</th><th scope="col">Orderings (n!)</th><th scope="col">Fewest possible, worst case: ⌈log₂ n!⌉</th><th scope="col">Merge sort, worst</th><th scope="col">Merge sort, average</th><th scope="col">Insertion sort, worst</th><th scope="col">Insertion sort, average</th></tr></thead>
+<tbody>
+<tr><th scope="row">3</th><td>6</td><td><strong>3</strong></td><td>3</td><td>2.67</td><td>3</td><td>2.67</td></tr>
+<tr><th scope="row">4</th><td>24</td><td><strong>5</strong></td><td>5</td><td>4.67</td><td>6</td><td>4.92</td></tr>
+<tr><th scope="row">5</th><td>120</td><td><strong>7</strong></td><td>8</td><td>7.17</td><td>10</td><td>7.72</td></tr>
+<tr><th scope="row">6</th><td>720</td><td><strong>10</strong></td><td>11</td><td>9.83</td><td>15</td><td>11.05</td></tr>
+<tr><th scope="row">7</th><td>5,040</td><td><strong>13</strong></td><td>14</td><td>12.73</td><td>21</td><td>14.91</td></tr>
+<tr><th scope="row">8</th><td>40,320</td><td><strong>16</strong></td><td>17</td><td>15.73</td><td>28</td><td>19.28</td></tr>
+<tr><th scope="row">9</th><td>362,880</td><td><strong>19</strong></td><td>21</td><td>19.17</td><td>36</td><td>24.17</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Comparisons, over every ordering of n different values. Swipe sideways to see all columns.</p>
+<p>Merge sort stays within a comparison or two of the floor; insertion sort's worst case, n(n − 1)/2, runs away from it. Merge sort isn't exactly optimal at every size (the table shows it one or two comparisons over the floor), but it grows at the right rate.</p>
+<p><strong>The floor is for the worst case and the average, not for every input.</strong> Insertion sort on a list that's already in order makes only 8 comparisons for nine values, far below 19. It isn't breaking the rule: it gets lucky on that one ordering and pays for it on the others, which is why its worst case in the table is so high.</p>
+</section>
+
+<section>
+<h2>3. Bigger lists</h2>
+<p>Past 9 values there are too many orderings to try, so here are single random lists from the visualizer, next to the same floor.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Values (n)</th><th scope="col">Floor, ⌈log₂ n!⌉</th><th scope="col">Merge sort</th><th scope="col">Insertion sort</th><th scope="col">Radix sort</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>22</td><td><a href="/merge-sort?size=10&input=random&seed=1ka">23</a></td><td>31</td><td>0</td></tr>
+<tr><th scope="row">20</th><td>62</td><td><a href="/merge-sort?size=20&input=random&seed=1ka">64</a></td><td>120</td><td>0</td></tr>
+<tr><th scope="row">40</th><td>160</td><td><a href="/merge-sort?size=40&input=random&seed=1ka">163</a></td><td>343</td><td>0</td></tr>
+<tr><th scope="row">100</th><td>525</td><td><a href="/merge-sort?size=100&input=random&seed=1ka">548</a></td><td>2,671</td><td>0</td></tr>
+<tr><th scope="row">200</th><td>1,246</td><td><a href="/merge-sort?size=200&input=random&seed=1ka">1,282</a></td><td>10,291</td><td>0</td></tr>
+<tr><th scope="row">400</th><td>2,887</td><td><a href="/merge-sort?size=400&input=random&seed=1ka">2,973</a></td><td>40,363</td><td>0</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Comparisons on one random list (seed 1ka). Tap a merge sort count to replay it.</p>
+<p>Merge sort sits just above the floor all the way up, while insertion sort's count races away from it. The last column is the one to look at: <strong>radix sort made no comparisons at all</strong>.</p>
+</section>
+
+<section>
+<h2>4. Why radix sort isn't stopped by this</h2>
+<p>The argument assumes the only way to learn about the list is to compare values. Radix sort doesn't: it reads the digits of each number and files it under that digit. One look at a digit has ten answers, not two, so the tree is wider and the counting argument gives no n log n floor. The price is the condition we started with: the keys have to be numbers (or strings) that can be split into digits. Its work is d·(n + b) for d digits in base b, so it grows only like n for numbers of a fixed length. For anything you can only compare, with no digits to read, the floor applies.</p>
+</section>
+
+<section>
+<h2>5. So what if no O(n log n) sort had been found?</h2>
+<p>The counting argument sets a floor: no comparison sort can do better than n log n. It doesn't promise the floor can be reached, and that part took inventing: merge sort, heap sort and quick sort (on average) show that it can. Take them away and the floor would still be there, but the best sort you had would sit above it. Other tools would suffer too, because they contain a sort. Insert n values one by one into a balanced search tree or a heap and read them back in order, and you have sorted them by comparing; so the n inserts together cost at least n log n, which is why a good tree or heap spends about log n per insert and not less.</p>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>Comparisons are the compare steps of the generators that animate the visualizer (<code>mergeSort.ts</code>, <code>insertionSort.ts</code>), counted the same way as on the other data pages. Radix sort's count comes from its own generator and is 0 for every list in the table.</li>
+<li>For 3 to 9 values every one of the n! orderings of distinct values was run (362,880 for nine). "Worst" is the largest count and "average" the mean.</li>
+<li>⌈log₂ n!⌉ is the least integer k with 2<sup>k</sup> ≥ n!. The lists for 10 to 400 values come from the visualizer's own generator with seed 1ka.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/n-log-n-floor/">https://sortingalgo.com/data/n-log-n-floor/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

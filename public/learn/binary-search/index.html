@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Binary search explained, step by step, with code in 4 languages · SortingAlgo</title>
+<meta name="description" content="Watch binary search halve a sorted list one probe at a time, race it against linear search, and copy correct code in Python, Java, C and JavaScript." />
+<link rel="canonical" href="https://sortingalgo.com/learn/binary-search/" />
+<link rel="alternate" hreflang="en" href="https://sortingalgo.com/learn/binary-search/" />
+<link rel="alternate" hreflang="es" href="https://sortingalgo.com/es/learn/binary-search/" />
+<link rel="alternate" hreflang="x-default" href="https://sortingalgo.com/learn/binary-search/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Binary search explained, step by step, with code in 4 languages" />
+<meta property="og:description" content="Watch binary search halve a sorted list one probe at a time, race it against linear search, and copy correct code in Python, Java, C and JavaScript." />
+<meta property="og:url" content="https://sortingalgo.com/learn/binary-search/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<link rel="stylesheet" href="/learn/binary-search/demo.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Binary search explained, step by step, with code in 4 languages", "description": "Watch binary search halve a sorted list one probe at a time, race it against linear search, and copy correct code in Python, Java, C and JavaScript.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "url": "https://sortingalgo.com/learn/binary-search/", "publisher": {"@type": "Organization", "name": "SortingAlgo", "url": "https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><span><a class="lang" href="/es/learn/binary-search/" hreflang="es" lang="es">Español</a> · <a class="top-link" href="/">Open the visualizer</a></span></header>
+<main>
+<article>
+<p class="kicker">Learn · Binary search</p>
+<h1>Binary search: find anything in a sorted list by halving it</h1>
+<p class="dek">Binary search looks at the middle of a sorted list, throws away the half that can't hold your value, and repeats. Each look halves the list, so a billion values take at most 30 looks instead of a billion.</p>
+<p class="meta">Published 7 December 2026 · SortingAlgo</p>
+
+<aside class="key">
+<p class="key-number">30</p>
+<p><strong>30 probes</strong> are enough to find any value among a billion sorted ones, or to prove it isn't there. Linear search can need all billion. The list has to be sorted, and that one condition is what buys the speed.</p>
+<p class="key-links"><a class="button" href="/race?size=40&amp;input=random&amp;seed=1ka&amp;race=insertion,merge">Watch two real sorts race</a></p>
+</aside>
+
+<section id="demo" class="demo">
+<h2>Try it: pick a value and step through</h2>
+<p>Fifteen sorted values. Choose what to look for, then press Step to make one probe. <strong>Low</strong> and <strong>high</strong> mark the range still in play; the highlighted cell is the middle, the one being probed.</p>
+<div class="chips" role="group" aria-label="Look for"><span class="chips-label">Look for</span><button type="button" class="chip" data-target="3" aria-pressed="false">3</button><button type="button" class="chip" data-target="35" aria-pressed="false">35</button><button type="button" class="chip" data-target="41" aria-pressed="false">41</button><button type="button" class="chip" data-target="50" aria-pressed="false">50</button><button type="button" class="chip" data-target="74" aria-pressed="false">74</button></div>
+<ol id="cells" class="cells" aria-label="Sorted values, positions 0 to 14"></ol>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="controls"><button type="button" class="button" id="step">Step</button><button type="button" class="button ghost" id="run">Run to the end</button><button type="button" class="button ghost" id="reset">Reset</button></div>
+<dl class="counts"><div><dt>Binary search probes</dt><dd id="bin-count">0</dd></div><div><dt>Linear search would use</dt><dd id="lin-count">0</dd></div></dl>
+<p class="scroll-hint" style="display:block">Pick 50, which isn't in the list, to see how the search proves absence. Pick 35 to see the lucky case.</p>
+<script type="application/json" id="demo-text">{"start": "Looking for {t} among {n} sorted values. Press Step.", "found": "Probe {k}: the middle of positions {low}–{high} is position {mid}, value {v}. That is {t}: found.", "less": "Probe {k}: the middle of positions {low}–{high} is {v}, which is less than {t}. Drop it and everything before it.", "greater": "Probe {k}: the middle of positions {low}–{high} is {v}, which is more than {t}. Drop it and everything after it.", "search": "Search positions {newLow}–{newHigh}.", "absent": "No positions are left, so {t} is not in the list.", "low": "low", "high": "high", "foundTag": "found", "cell": "Position {i}, value {v}, {state}", "inState": "in range", "midState": "being probed", "outState": "ruled out", "foundState": "found"}</script>
+</section>
+
+<section>
+<h2>How it works</h2>
+<p>Say the list is sorted from smallest to largest and you want the position of a value. Keep two positions, <code>low</code> and <code>high</code>, that bound where the value could still be. Start with the whole list.</p>
+<ol>
+<li>Look at the middle position, <code>mid</code>.</li>
+<li>If that value is the one you want, you are done.</li>
+<li>If it is smaller than the target, the target can only be to its right: set <code>low = mid + 1</code>.</li>
+<li>If it is larger, the target can only be to its left: set <code>high = mid - 1</code>.</li>
+<li>If <code>low</code> ever passes <code>high</code>, nothing is left to look at and the value isn't in the list.</li>
+</ol>
+<p>The demo above is exactly this loop. Nothing here works on an unsorted list: the whole argument for throwing half away rests on the order. If your data isn't sorted yet, sorting it first costs more than one linear search, so binary search pays off when you search the same data many times. See <a href="/merge-sort">merge sort</a> and <a href="/quick-sort">quick sort</a> for how the sorting is done.</p>
+</section>
+<section>
+<h2>Why it takes about log₂ n probes</h2>
+<p>Every probe cuts the range in half, rounding down. If T(n) is the most probes needed for a range of n values, then T(n) = T(⌊n/2⌋) + 1 with T(1) = 1. Halving 1,000 over and over gives 500, 250, 125, 62, 31, 15, 7, 3, 1, which is nine halvings plus the last look: 10 probes. In general T(n) = ⌊log<sub>2</sub> n⌋ + 1, which is the number of binary digits in n.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table id="probes">
+<thead><tr><th scope="col">Sorted values</th><th scope="col">Most binary probes</th><th scope="col">Most linear probes</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>4</td><td>10</td></tr>
+<tr><th scope="row">100</th><td>7</td><td>100</td></tr>
+<tr><th scope="row">1,000</th><td>10</td><td>1,000</td></tr>
+<tr><th scope="row">1,000,000</th><td>20</td><td>1,000,000</td></tr>
+<tr><th scope="row">1,000,000,000</th><td>30</td><td>1,000,000,000</td></tr>
+</tbody></table></div>
+<p>Doubling the list adds only one probe. That is what O(log n) means in practice. The same halving idea is why the best a comparison sort can do is about n log n: see <a href="/data/big-o-by-counting/">how big-O is worked out by counting</a>.</p>
+</section>
+<section>
+<h2>The bugs everyone writes</h2>
+<p>The idea takes a minute to learn and the code takes years to stop getting wrong. These are the four classic mistakes.</p>
+<ul>
+<li><strong>Overflow in the middle.</strong> <code>mid = (low + high) / 2</code> adds two positions before dividing, and in a 32-bit integer that sum can exceed 2,147,483,647 on a very large array and wrap negative. Write <code>mid = low + (high - low) / 2</code>. This bug sat in the Java standard library's own binary search for years before it was reported in 2006.</li>
+<li><strong>Stopping too early.</strong> Writing <code>while (low &lt; high)</code> with <code>high = n - 1</code> skips the case where one position is left, and misses a value that is there. Use <code>low &lt;= high</code> with the two updates above.</li>
+<li><strong>An update that doesn't shrink the range.</strong> Setting <code>low = mid</code> or <code>high = mid</code> instead of <code>mid + 1</code> or <code>mid - 1</code> can leave the range unchanged, and the loop never ends. Because <code>mid</code> has already been checked, the next range should exclude it.</li>
+<li><strong>Mixing two conventions.</strong> If <code>high</code> is the last position, the loop is <code>low &lt;= high</code>. If <code>high</code> is one past the last position, it is <code>low &lt; high</code> and the update is <code>high = mid</code>. Both are right; mixing them is not.</li>
+</ul>
+<p>To see the off-by-one cases for yourself, run the demo on the first value (3), the last (74) and a value that isn't there (50), and watch where <strong>low</strong> and <strong>high</strong> end up.</p>
+</section>
+<section>
+<h2>Code you can copy</h2>
+<p>All four use <code>low &lt;= high</code> and the overflow-safe middle. Each returns the position of the target, or −1 if it isn't there. With duplicates they return one matching position, not necessarily the first.</p>
+<h3>Python</h3>
+<pre tabindex="0"><code>def binary_search(a, target):
+    low, high = 0, len(a) - 1
+    while low &lt;= high:
+        mid = low + (high - low) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1</code></pre>
+<h3>Java</h3>
+<pre tabindex="0"><code>static int binarySearch(int[] a, int target) {
+    int low = 0, high = a.length - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h3>C</h3>
+<pre tabindex="0"><code>int binary_search(const int *a, int n, int target) {
+    int low = 0, high = n - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h3>JavaScript</h3>
+<pre tabindex="0"><code>function binarySearch(a, target) {
+  let low = 0, high = a.length - 1;
+  while (low &lt;= high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (a[mid] === target) return mid;
+    if (a[mid] &lt; target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}</code></pre>
+<p>Most languages ship one: Python's <code>bisect</code>, Java's <code>Arrays.binarySearch</code>, C's <code>bsearch</code>. Use them when you can. Write your own when you need something they don't give you, such as the first matching position or the first value at least as large as the target.</p>
+</section>
+<section>
+<h2>Where binary search shows up</h2>
+<p>It is not only for lists of numbers. Any question of the form “is this too small or too big?” over an ordered range can be searched the same way: finding the first commit that broke a test (<code>git bisect</code>), the smallest speed at which a job finishes in time, or the square root of a number to a given precision. A <a href="/learn/binary-search-tree">binary search tree</a> keeps the same halving idea in a structure you can insert into, which a sorted array can't do cheaply.</p>
+</section>
+
+<section class="method">
+<h2>How we checked</h2>
+<ul>
+<li>The stepper on this page is the same function as the code above, and we ran it on every array size from 1 to 2,000 values and every target from below the smallest to above the largest, present and absent. It found every present value, reported every absent one as missing, and never used more probes than the number of binary digits in the array size.</li>
+<li>The probe counts in the table are those digit counts: 4, 7, 10, 20 and 30 for 10, 100, 1,000, one million and one billion. The linear column is the worst case, a target at the very end or not present.</li>
+<li>The overflow bug is described by Joshua Bloch in “Extra, Extra – Read All About It: Nearly All Binary Searches and Mergesorts are Broken”, Google Research Blog, 2 June 2006. The analysis of binary search, including the first published version that works for any list size, is in Donald Knuth, <em>The Art of Computer Programming</em>, volume 3, section 6.2.1.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using this page</h2>
+<p>You're welcome to quote, draw from or republish anything here. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/learn/binary-search/">https://sortingalgo.com/learn/binary-search/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/es/learn/binary-search/" hreflang="es" lang="es">Esta página en español</a></footer>
+<script src="/learn/binary-search/demo.js" defer></script>
+</body>
+</html>

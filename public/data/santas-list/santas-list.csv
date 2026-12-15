@@ -1,0 +1,21 @@
+quantity,value,unit,how
+children_under_18_worldwide_2025,2409000000,people,"UN World Population Prospects 2024, medium variant, 2025"
+bubble_sort_comparisons,2.9016e+18,comparisons,n(n-1)/2
+merge_sort_comparisons,7.5078e+10,comparisons,n log2 n (upper bound)
+bubble_sort_time_at_1bn_per_second,91.9,years,comparisons / 1e9 / seconds per year
+merge_sort_time_at_1bn_per_second,75,seconds,comparisons / 1e9
+bubble_sort_time_by_hand_1_per_second,91.9,billion years,comparisons / seconds per year
+merge_sort_time_by_hand_1_per_second,2379,years,comparisons / seconds per year
+bubble_rate_needed_1_to_24_december,1.399e+12,comparisons per second,comparisons / (24 days in seconds)
+measured_bubble_comparisons_n10,45,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_merge_comparisons_n10,23,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_bubble_comparisons_n20,190,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_merge_comparisons_n20,64,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_bubble_comparisons_n40,744,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_merge_comparisons_n40,163,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_bubble_comparisons_n100,4884,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_merge_comparisons_n100,548,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_bubble_comparisons_n200,19764,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_merge_comparisons_n200,1282,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_bubble_comparisons_n400,79629,comparisons,"SortingAlgo engine, random list, seed 1ka"
+measured_merge_comparisons_n400,2973,comparisons,"SortingAlgo engine, random list, seed 1ka"

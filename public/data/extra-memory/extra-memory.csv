@@ -1,0 +1,217 @@
+algorithm,input_order,size,extra_values,how_measured,replay_url
+selection,random,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=10&input=random&seed=1ka
+insertion,random,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=10&input=random&seed=1ka
+bubble,random,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=10&input=random&seed=1ka
+cocktail,random,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=10&input=random&seed=1ka
+shell,random,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=10&input=random&seed=1ka
+quick,random,10,4,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=10&input=random&seed=1ka
+merge,random,10,10,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=10&input=random&seed=1ka
+heap,random,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=10&input=random&seed=1ka
+radix,random,10,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=10&input=random&seed=1ka
+selection,sorted,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=10&input=sorted&seed=1ka
+insertion,sorted,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=10&input=sorted&seed=1ka
+bubble,sorted,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=10&input=sorted&seed=1ka
+cocktail,sorted,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=10&input=sorted&seed=1ka
+shell,sorted,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=10&input=sorted&seed=1ka
+quick,sorted,10,9,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=10&input=sorted&seed=1ka
+merge,sorted,10,10,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=10&input=sorted&seed=1ka
+heap,sorted,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=10&input=sorted&seed=1ka
+radix,sorted,10,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=10&input=sorted&seed=1ka
+selection,reversed,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=10&input=reversed&seed=1ka
+insertion,reversed,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=10&input=reversed&seed=1ka
+bubble,reversed,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=10&input=reversed&seed=1ka
+cocktail,reversed,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=10&input=reversed&seed=1ka
+shell,reversed,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=10&input=reversed&seed=1ka
+quick,reversed,10,9,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=10&input=reversed&seed=1ka
+merge,reversed,10,10,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=10&input=reversed&seed=1ka
+heap,reversed,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=10&input=reversed&seed=1ka
+radix,reversed,10,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=10&input=reversed&seed=1ka
+selection,fewUnique,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=10&input=fewUnique&seed=1ka
+insertion,fewUnique,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=10&input=fewUnique&seed=1ka
+bubble,fewUnique,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=10&input=fewUnique&seed=1ka
+cocktail,fewUnique,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=10&input=fewUnique&seed=1ka
+shell,fewUnique,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=10&input=fewUnique&seed=1ka
+quick,fewUnique,10,5,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=10&input=fewUnique&seed=1ka
+merge,fewUnique,10,10,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=10&input=fewUnique&seed=1ka
+heap,fewUnique,10,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=10&input=fewUnique&seed=1ka
+radix,fewUnique,10,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=10&input=fewUnique&seed=1ka
+selection,random,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=20&input=random&seed=1ka
+insertion,random,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=20&input=random&seed=1ka
+bubble,random,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=20&input=random&seed=1ka
+cocktail,random,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=20&input=random&seed=1ka
+shell,random,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=20&input=random&seed=1ka
+quick,random,20,9,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=20&input=random&seed=1ka
+merge,random,20,20,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=20&input=random&seed=1ka
+heap,random,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=20&input=random&seed=1ka
+radix,random,20,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=20&input=random&seed=1ka
+selection,sorted,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=20&input=sorted&seed=1ka
+insertion,sorted,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=20&input=sorted&seed=1ka
+bubble,sorted,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=20&input=sorted&seed=1ka
+cocktail,sorted,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=20&input=sorted&seed=1ka
+shell,sorted,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=20&input=sorted&seed=1ka
+quick,sorted,20,19,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=20&input=sorted&seed=1ka
+merge,sorted,20,20,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=20&input=sorted&seed=1ka
+heap,sorted,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=20&input=sorted&seed=1ka
+radix,sorted,20,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=20&input=sorted&seed=1ka
+selection,reversed,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=20&input=reversed&seed=1ka
+insertion,reversed,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=20&input=reversed&seed=1ka
+bubble,reversed,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=20&input=reversed&seed=1ka
+cocktail,reversed,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=20&input=reversed&seed=1ka
+shell,reversed,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=20&input=reversed&seed=1ka
+quick,reversed,20,19,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=20&input=reversed&seed=1ka
+merge,reversed,20,20,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=20&input=reversed&seed=1ka
+heap,reversed,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=20&input=reversed&seed=1ka
+radix,reversed,20,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=20&input=reversed&seed=1ka
+selection,fewUnique,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=20&input=fewUnique&seed=1ka
+insertion,fewUnique,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=20&input=fewUnique&seed=1ka
+bubble,fewUnique,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=20&input=fewUnique&seed=1ka
+cocktail,fewUnique,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=20&input=fewUnique&seed=1ka
+shell,fewUnique,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=20&input=fewUnique&seed=1ka
+quick,fewUnique,20,7,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=20&input=fewUnique&seed=1ka
+merge,fewUnique,20,20,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=20&input=fewUnique&seed=1ka
+heap,fewUnique,20,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=20&input=fewUnique&seed=1ka
+radix,fewUnique,20,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=20&input=fewUnique&seed=1ka
+selection,random,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=40&input=random&seed=1ka
+insertion,random,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=40&input=random&seed=1ka
+bubble,random,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=40&input=random&seed=1ka
+cocktail,random,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=40&input=random&seed=1ka
+shell,random,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=40&input=random&seed=1ka
+quick,random,40,11,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=40&input=random&seed=1ka
+merge,random,40,40,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=40&input=random&seed=1ka
+heap,random,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=40&input=random&seed=1ka
+radix,random,40,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=40&input=random&seed=1ka
+selection,sorted,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=40&input=sorted&seed=1ka
+insertion,sorted,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=40&input=sorted&seed=1ka
+bubble,sorted,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=40&input=sorted&seed=1ka
+cocktail,sorted,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=40&input=sorted&seed=1ka
+shell,sorted,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=40&input=sorted&seed=1ka
+quick,sorted,40,39,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=40&input=sorted&seed=1ka
+merge,sorted,40,40,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=40&input=sorted&seed=1ka
+heap,sorted,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=40&input=sorted&seed=1ka
+radix,sorted,40,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=40&input=sorted&seed=1ka
+selection,reversed,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=40&input=reversed&seed=1ka
+insertion,reversed,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=40&input=reversed&seed=1ka
+bubble,reversed,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=40&input=reversed&seed=1ka
+cocktail,reversed,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=40&input=reversed&seed=1ka
+shell,reversed,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=40&input=reversed&seed=1ka
+quick,reversed,40,39,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=40&input=reversed&seed=1ka
+merge,reversed,40,40,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=40&input=reversed&seed=1ka
+heap,reversed,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=40&input=reversed&seed=1ka
+radix,reversed,40,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=40&input=reversed&seed=1ka
+selection,fewUnique,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=40&input=fewUnique&seed=1ka
+insertion,fewUnique,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=40&input=fewUnique&seed=1ka
+bubble,fewUnique,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=40&input=fewUnique&seed=1ka
+cocktail,fewUnique,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=40&input=fewUnique&seed=1ka
+shell,fewUnique,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=40&input=fewUnique&seed=1ka
+quick,fewUnique,40,14,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=40&input=fewUnique&seed=1ka
+merge,fewUnique,40,40,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=40&input=fewUnique&seed=1ka
+heap,fewUnique,40,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=40&input=fewUnique&seed=1ka
+radix,fewUnique,40,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=40&input=fewUnique&seed=1ka
+selection,random,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=100&input=random&seed=1ka
+insertion,random,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=100&input=random&seed=1ka
+bubble,random,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=100&input=random&seed=1ka
+cocktail,random,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=100&input=random&seed=1ka
+shell,random,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=100&input=random&seed=1ka
+quick,random,100,10,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=100&input=random&seed=1ka
+merge,random,100,100,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=100&input=random&seed=1ka
+heap,random,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=100&input=random&seed=1ka
+radix,random,100,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=100&input=random&seed=1ka
+selection,sorted,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=100&input=sorted&seed=1ka
+insertion,sorted,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=100&input=sorted&seed=1ka
+bubble,sorted,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=100&input=sorted&seed=1ka
+cocktail,sorted,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=100&input=sorted&seed=1ka
+shell,sorted,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=100&input=sorted&seed=1ka
+quick,sorted,100,99,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=100&input=sorted&seed=1ka
+merge,sorted,100,100,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=100&input=sorted&seed=1ka
+heap,sorted,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=100&input=sorted&seed=1ka
+radix,sorted,100,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=100&input=sorted&seed=1ka
+selection,reversed,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=100&input=reversed&seed=1ka
+insertion,reversed,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=100&input=reversed&seed=1ka
+bubble,reversed,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=100&input=reversed&seed=1ka
+cocktail,reversed,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=100&input=reversed&seed=1ka
+shell,reversed,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=100&input=reversed&seed=1ka
+quick,reversed,100,99,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=100&input=reversed&seed=1ka
+merge,reversed,100,100,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=100&input=reversed&seed=1ka
+heap,reversed,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=100&input=reversed&seed=1ka
+radix,reversed,100,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=100&input=reversed&seed=1ka
+selection,fewUnique,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=100&input=fewUnique&seed=1ka
+insertion,fewUnique,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=100&input=fewUnique&seed=1ka
+bubble,fewUnique,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=100&input=fewUnique&seed=1ka
+cocktail,fewUnique,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=100&input=fewUnique&seed=1ka
+shell,fewUnique,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=100&input=fewUnique&seed=1ka
+quick,fewUnique,100,27,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=100&input=fewUnique&seed=1ka
+merge,fewUnique,100,100,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=100&input=fewUnique&seed=1ka
+heap,fewUnique,100,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=100&input=fewUnique&seed=1ka
+radix,fewUnique,100,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=100&input=fewUnique&seed=1ka
+selection,random,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=200&input=random&seed=1ka
+insertion,random,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=200&input=random&seed=1ka
+bubble,random,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=200&input=random&seed=1ka
+cocktail,random,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=random&seed=1ka
+shell,random,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=200&input=random&seed=1ka
+quick,random,200,14,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=200&input=random&seed=1ka
+merge,random,200,200,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=200&input=random&seed=1ka
+heap,random,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=200&input=random&seed=1ka
+radix,random,200,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=200&input=random&seed=1ka
+selection,sorted,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=200&input=sorted&seed=1ka
+insertion,sorted,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=200&input=sorted&seed=1ka
+bubble,sorted,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=200&input=sorted&seed=1ka
+cocktail,sorted,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=sorted&seed=1ka
+shell,sorted,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=200&input=sorted&seed=1ka
+quick,sorted,200,199,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=200&input=sorted&seed=1ka
+merge,sorted,200,200,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=200&input=sorted&seed=1ka
+heap,sorted,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=200&input=sorted&seed=1ka
+radix,sorted,200,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=200&input=sorted&seed=1ka
+selection,reversed,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=200&input=reversed&seed=1ka
+insertion,reversed,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=200&input=reversed&seed=1ka
+bubble,reversed,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=200&input=reversed&seed=1ka
+cocktail,reversed,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=reversed&seed=1ka
+shell,reversed,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=200&input=reversed&seed=1ka
+quick,reversed,200,199,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=200&input=reversed&seed=1ka
+merge,reversed,200,200,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=200&input=reversed&seed=1ka
+heap,reversed,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=200&input=reversed&seed=1ka
+radix,reversed,200,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=200&input=reversed&seed=1ka
+selection,fewUnique,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=200&input=fewUnique&seed=1ka
+insertion,fewUnique,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=200&input=fewUnique&seed=1ka
+bubble,fewUnique,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=200&input=fewUnique&seed=1ka
+cocktail,fewUnique,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=fewUnique&seed=1ka
+shell,fewUnique,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=200&input=fewUnique&seed=1ka
+quick,fewUnique,200,48,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=200&input=fewUnique&seed=1ka
+merge,fewUnique,200,200,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=200&input=fewUnique&seed=1ka
+heap,fewUnique,200,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=200&input=fewUnique&seed=1ka
+radix,fewUnique,200,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=200&input=fewUnique&seed=1ka
+selection,random,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=400&input=random&seed=1ka
+insertion,random,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=400&input=random&seed=1ka
+bubble,random,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=400&input=random&seed=1ka
+cocktail,random,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=400&input=random&seed=1ka
+shell,random,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=400&input=random&seed=1ka
+quick,random,400,16,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=400&input=random&seed=1ka
+merge,random,400,400,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=400&input=random&seed=1ka
+heap,random,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=400&input=random&seed=1ka
+radix,random,400,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=400&input=random&seed=1ka
+selection,sorted,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=400&input=sorted&seed=1ka
+insertion,sorted,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=400&input=sorted&seed=1ka
+bubble,sorted,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=400&input=sorted&seed=1ka
+cocktail,sorted,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=400&input=sorted&seed=1ka
+shell,sorted,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=400&input=sorted&seed=1ka
+quick,sorted,400,399,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=400&input=sorted&seed=1ka
+merge,sorted,400,400,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=400&input=sorted&seed=1ka
+heap,sorted,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=400&input=sorted&seed=1ka
+radix,sorted,400,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=400&input=sorted&seed=1ka
+selection,reversed,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=400&input=reversed&seed=1ka
+insertion,reversed,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=400&input=reversed&seed=1ka
+bubble,reversed,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=400&input=reversed&seed=1ka
+cocktail,reversed,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=400&input=reversed&seed=1ka
+shell,reversed,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=400&input=reversed&seed=1ka
+quick,reversed,400,399,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=400&input=reversed&seed=1ka
+merge,reversed,400,400,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=400&input=reversed&seed=1ka
+heap,reversed,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=400&input=reversed&seed=1ka
+radix,reversed,400,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=400&input=reversed&seed=1ka
+selection,fewUnique,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/selection-sort?size=400&input=fewUnique&seed=1ka
+insertion,fewUnique,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/insertion-sort?size=400&input=fewUnique&seed=1ka
+bubble,fewUnique,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/bubble-sort?size=400&input=fewUnique&seed=1ka
+cocktail,fewUnique,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/cocktail-shaker-sort?size=400&input=fewUnique&seed=1ka
+shell,fewUnique,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/shell-sort?size=400&input=fewUnique&seed=1ka
+quick,fewUnique,400,86,deepest nesting of partition ranges in the run (stack frames),https://sortingalgo.com/quick-sort?size=400&input=fewUnique&seed=1ka
+merge,fewUnique,400,400,values copied out in the widest merge,https://sortingalgo.com/merge-sort?size=400&input=fewUnique&seed=1ka
+heap,fewUnique,400,0,every step swaps or shifts inside the array,https://sortingalgo.com/heap-sort?size=400&input=fewUnique&seed=1ka
+radix,fewUnique,400,0,the animation shifts values in place (a textbook radix sort adds n + 10),https://sortingalgo.com/radix-sort?size=400&input=fewUnique&seed=1ka

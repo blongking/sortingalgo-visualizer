@@ -1,0 +1,32 @@
+/* The binary search stepper on /learn/binary-search/ and /es/learn/binary-search/ (demo.js). Theme tokens come from /data/data.css. */
+.demo { background: var(--surface); border: 1px solid var(--edge); border-radius: 24px; padding: 20px 24px 8px; margin: 32px 0 8px; }
+.demo h2 { margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.chips-label { font-size: 0.875rem; color: var(--muted); margin-right: 4px; }
+.chip { min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--foreground); font: 600 0.9375rem var(--mono); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--background); }
+.cells { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.cell { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; border: 1px solid var(--edge); background: var(--background); font-family: var(--mono); }
+.cell-value { font-size: 1rem; font-weight: 600; }
+.cell-tag { font-size: 0.6875rem; color: var(--muted); min-height: 1em; text-transform: uppercase; }
+.cell-out { color: var(--muted); border-style: dashed; background: transparent; }
+.cell-in { border-color: var(--line); }
+.cell-mid { border: 2px solid var(--secondary); }
+.cell-found { background: var(--primary); border-color: var(--primary); color: var(--background); }
+.cell-found .cell-tag { color: var(--background); }
+.status { min-height: 4.8em; margin: 0 0 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.controls button.button { border: 0; cursor: pointer; font-family: inherit; }
+.controls button.ghost { border: 1px solid var(--line); }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+.counts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; }
+.counts div { background: var(--background); border: 1px solid var(--edge); border-radius: 16px; padding: 12px 16px; }
+.counts dt { font-size: 0.8125rem; color: var(--muted); }
+.counts dd { margin: 4px 0 0; font: 600 1.75rem var(--mono); color: var(--primary); }
+pre { tab-size: 4; }
+h3 { font-size: 1rem; margin: 20px 0 8px; }
+@media (max-width: 480px) {
+  .demo { padding: 16px 16px 4px; }
+  .controls .button { flex: 1 1 auto; justify-content: center; }
+  .counts { grid-template-columns: 1fr; }
+}

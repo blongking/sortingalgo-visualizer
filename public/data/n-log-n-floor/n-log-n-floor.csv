@@ -1,0 +1,16 @@
+n,orderings_n_factorial,min_comparisons_ceil_log2_n_factorial,merge_worst,merge_average,insertion_worst,insertion_average,insertion_on_sorted
+3,6,3,3,2.667,3,2.667,2
+4,24,5,5,4.667,6,4.917,3
+5,120,7,8,7.167,10,7.717,4
+6,720,10,11,9.833,15,11.050,5
+7,5040,13,14,12.733,21,14.907,6
+8,40320,16,17,15.733,28,19.282,7
+9,362880,19,21,19.167,36,24.171,8
+
+n,min_comparisons_ceil_log2_n_factorial,merge_comparisons_random_list,insertion_comparisons_random_list,radix_comparisons,replay_url_merge
+10,22,23,31,0,https://sortingalgo.com/merge-sort?size=10&input=random&seed=1ka
+20,62,64,120,0,https://sortingalgo.com/merge-sort?size=20&input=random&seed=1ka
+40,160,163,343,0,https://sortingalgo.com/merge-sort?size=40&input=random&seed=1ka
+100,525,548,2671,0,https://sortingalgo.com/merge-sort?size=100&input=random&seed=1ka
+200,1246,1282,10291,0,https://sortingalgo.com/merge-sort?size=200&input=random&seed=1ka
+400,2887,2973,40363,0,https://sortingalgo.com/merge-sort?size=400&input=random&seed=1ka

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sorting by two columns: which sorts keep the first order (stability, shown) · SortingAlgo</title>
+<meta name="description" content="Sort by the secondary key, then the primary: it only works if the sort is stable. Tried on 500 lists of 40 records with all nine sorting algorithms: the stable ones got it right every time, the others never did." />
+<link rel="canonical" href="https://sortingalgo.com/data/sort-by-two-columns/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Sorting by two columns: which sorts keep the first order (stability, shown)" />
+<meta property="og:description" content="Sort by the secondary key, then the primary: it only works if the sort is stable. Tried on 500 lists of 40 records with all nine sorting algorithms: the stable ones got it right every time, the others never did." />
+<meta property="og:url" content="https://sortingalgo.com/data/sort-by-two-columns/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sorting by two columns: which sorts keep the first order","description":"Sort by the secondary key, then the primary: it only works if the sort is stable. Tried on 500 lists of 40 records with all nine sorting algorithms: the stable ones got it right every time, the others never did.","datePublished":"2026-12-14","url":"https://sortingalgo.com/data/sort-by-two-columns/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Explainer · Stability</p>
+<h1>Sorting by two columns: which sorts keep the first order</h1>
+<p class="dek">"Stable" is a column in every sorting table and rarely explained. Here is what it does to a real task, sorting records by priority and then by creation time, run on all nine sorts.</p>
+<p class="meta">Published 14 December 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">5 of 9</p>
+<p>Sort 40 tasks by creation time, then by priority, and only <strong>5</strong> of the nine sorts end up with tasks in the right order inside each priority, on all 500 lists tried. Sort once on both keys together and <strong>all nine</strong> get it right.</p>
+<p class="key-links"><a class="button" href="/race?size=40&input=fewUnique&seed=1ka&race=merge,quick">Race a stable and an unstable sort on repeated values</a><a class="button ghost" href="/data/sort-by-two-columns/sort-by-two-columns.csv" download>Download the data (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. The task</h2>
+<p>You have a list of tasks, each with a <strong>priority</strong> (1 is most urgent) and a <strong>creation time</strong>. You want the most urgent first, and among tasks with the same priority, the oldest first. A common recipe is to sort by the secondary key first (creation time), then sort by the primary key (priority) and rely on the second sort not to disturb the order of tasks that tie on priority.</p>
+<p>That reliance has a name. A sort is <strong>stable</strong> if records that compare equal come out in the order they went in. The priority sort treats two priority-2 tasks as equal, so a stable one leaves them in creation order, and an unstable one is free to swap them.</p>
+</section>
+
+<section>
+<h2>2. One list, nine sorts</h2>
+<p>Ten tasks, three priorities. The creation time is a number from 1 (oldest) to 10. Each row shows the list after sorting by creation time and then by priority, as the creation times inside each priority group. Correct means every group reads in rising order.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Sort</th><th scope="col">Stable?</th><th scope="col">Priority → creation times, in the order the sort left them</th><th scope="col">Right?</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/selection-sort">Selection sort</a></th><td>No</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 7 8 10</span> · <span class="grp"><strong>2</strong> → 6 4 9 5</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✗</td></tr>
+<tr><th scope="row"><a href="/insertion-sort">Insertion sort</a></th><td>Yes</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 7 8 10</span> · <span class="grp"><strong>2</strong> → 4 5 6 9</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✓</td></tr>
+<tr><th scope="row"><a href="/bubble-sort">Bubble sort</a></th><td>Yes</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 7 8 10</span> · <span class="grp"><strong>2</strong> → 4 5 6 9</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✓</td></tr>
+<tr><th scope="row"><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></th><td>Yes</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 7 8 10</span> · <span class="grp"><strong>2</strong> → 4 5 6 9</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✓</td></tr>
+<tr><th scope="row"><a href="/shell-sort">Shell sort</a></th><td>No</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 8 10 7</span> · <span class="grp"><strong>2</strong> → 4 6 5 9</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✗</td></tr>
+<tr><th scope="row"><a href="/quick-sort">Quick sort</a></th><td>No</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 10 1 2 8 7</span> · <span class="grp"><strong>2</strong> → 9 6 4 5</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✗</td></tr>
+<tr><th scope="row"><a href="/merge-sort">Merge sort</a></th><td>Yes</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 7 8 10</span> · <span class="grp"><strong>2</strong> → 4 5 6 9</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✓</td></tr>
+<tr><th scope="row"><a href="/heap-sort">Heap sort</a></th><td>No</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 8 7 10 2 1</span> · <span class="grp"><strong>2</strong> → 6 5 9 4</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✗</td></tr>
+<tr><th scope="row"><a href="/radix-sort">Radix sort</a></th><td>Yes</td><td style="text-align:left"><span class="grp"><strong>1</strong> → 1 2 7 8 10</span> · <span class="grp"><strong>2</strong> → 4 5 6 9</span> · <span class="grp"><strong>3</strong> → 3</span></td><td>✓</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe sideways to read each row.</p>
+</section>
+
+<section>
+<h2>3. Five hundred lists</h2>
+<p>One list could be luck, so the same test ran on 500 random lists of 40 tasks with 4 priorities. The last column sorts <em>once</em>, by a single combined key (priority first, creation time second) instead of two passes.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Sort</th><th scope="col">Stable?</th><th scope="col">Two passes: lists right</th><th scope="col">Two passes: same-priority neighbours out of order</th><th scope="col">One pass on both keys: lists right</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/selection-sort">Selection sort</a></th><td>No</td><td>0 of 500</td><td>4,374 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/insertion-sort">Insertion sort</a></th><td>Yes</td><td>500 of 500</td><td>0 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/bubble-sort">Bubble sort</a></th><td>Yes</td><td>500 of 500</td><td>0 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></th><td>Yes</td><td>500 of 500</td><td>0 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/shell-sort">Shell sort</a></th><td>No</td><td>0 of 500</td><td>8,124 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/quick-sort">Quick sort</a></th><td>No</td><td>0 of 500</td><td>6,073 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/merge-sort">Merge sort</a></th><td>Yes</td><td>500 of 500</td><td>0 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/heap-sort">Heap sort</a></th><td>No</td><td>0 of 500</td><td>10,503 of 18,000</td><td>500 of 500</td></tr>
+<tr><th scope="row"><a href="/radix-sort">Radix sort</a></th><td>Yes</td><td>500 of 500</td><td>0 of 18,000</td><td>500 of 500</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe sideways to see all columns.</p>
+<p>The split matches the Stable column on each algorithm's page exactly. What decides it is whether the sort ever moves a value past another one it ties with: selection sort swaps across the list, quick sort's partition swaps values over the pivot's side, heap sort's sift-down moves values far from where they were, and shell sort's gap sorts jump past equal values.</p>
+</section>
+
+<section>
+<h2>4. What to do about it</h2>
+<ul>
+<li><strong>Sort once on both keys.</strong> It's the safer habit: it works with any sort, stable or not, and it doesn't rely on a promise that's easy to forget. In most languages that means a key that is a pair, like <code>(priority, created)</code>, or a comparison function that checks priority and then the creation time. The last column above is this.</li>
+<li><strong>Know your library.</strong> Python's <code>sorted</code> and <code>list.sort</code> are stable (they use Timsort). JavaScript's <code>Array.prototype.sort</code> was only required to be stable from the 2019 edition of the language, so older engines could not be relied on. C++'s <code>std::sort</code> isn't stable; <code>std::stable_sort</code> is.</li>
+<li><strong>Stable sorts are what lets a table's column headers stack.</strong> Clicking "Priority" after "Created" gives the combined order only if the table sorts stably, which is why spreadsheets and some table libraries use stable sorts for the interface.</li>
+</ul>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>Every sort is the generator that animates the visualizer. The records are sorted by feeding the key column to the generator and applying each swap and shift it yields to the records as well, so a record always travels with its key.</li>
+<li>Creation times are unique; priorities repeat. The 500 lists are seeded, so the page rebuilds to the same numbers. The 10-task list in section 2 uses seed 1ka.</li>
+<li>"Stable" is the flag the site's algorithm pages use; the build script fails if a sort marked stable scrambles a tie or one marked unstable never does.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/sort-by-two-columns/">https://sortingalgo.com/data/sort-by-two-columns/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

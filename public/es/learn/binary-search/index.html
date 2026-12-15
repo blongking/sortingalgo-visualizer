@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Búsqueda binaria explicada paso a paso, con código en 4 lenguajes · SortingAlgo</title>
+<meta name="description" content="Mira cómo la búsqueda binaria reduce a la mitad una lista ordenada, compárala con la lineal y copia código correcto en Python, Java, C y JavaScript." />
+<link rel="canonical" href="https://sortingalgo.com/es/learn/binary-search/" />
+<link rel="alternate" hreflang="en" href="https://sortingalgo.com/learn/binary-search/" />
+<link rel="alternate" hreflang="es" href="https://sortingalgo.com/es/learn/binary-search/" />
+<link rel="alternate" hreflang="x-default" href="https://sortingalgo.com/learn/binary-search/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Búsqueda binaria explicada paso a paso, con código en 4 lenguajes" />
+<meta property="og:description" content="Mira cómo la búsqueda binaria reduce a la mitad una lista ordenada, compárala con la lineal y copia código correcto en Python, Java, C y JavaScript." />
+<meta property="og:url" content="https://sortingalgo.com/es/learn/binary-search/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<link rel="stylesheet" href="/learn/binary-search/demo.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Búsqueda binaria explicada paso a paso, con código en 4 lenguajes", "description": "Mira cómo la búsqueda binaria reduce a la mitad una lista ordenada, compárala con la lineal y copia código correcto en Python, Java, C y JavaScript.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "es", "url": "https://sortingalgo.com/es/learn/binary-search/", "publisher": {"@type": "Organization", "name": "SortingAlgo", "url": "https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/es">SortingAlgo</a><span><a class="lang" href="/learn/binary-search/" hreflang="en" lang="en">English</a> · <a class="top-link" href="/es">Abrir el visualizador</a></span></header>
+<main>
+<article>
+<p class="kicker">Aprende · Búsqueda binaria</p>
+<h1>Búsqueda binaria: encuentra cualquier valor en una lista ordenada partiéndola a la mitad</h1>
+<p class="dek">La búsqueda binaria mira el medio de una lista ordenada, descarta la mitad que no puede contener tu valor y repite. Cada vistazo reduce la lista a la mitad, así que mil millones de valores necesitan como máximo 30 vistazos, no mil millones.</p>
+<p class="meta">Publicado el 7 de diciembre de 2026 · SortingAlgo</p>
+
+<aside class="key">
+<p class="key-number">30</p>
+<p><strong>30 sondeos</strong> bastan para encontrar cualquier valor entre mil millones de valores ordenados, o para demostrar que no está. La búsqueda lineal puede necesitar los mil millones. La lista tiene que estar ordenada, y esa única condición es lo que da la velocidad.</p>
+<p class="key-links"><a class="button" href="/es/race?size=40&amp;input=random&amp;seed=1ka&amp;race=insertion,merge">Mira dos ordenamientos reales en carrera</a></p>
+</aside>
+
+<section id="demo" class="demo">
+<h2>Pruébalo: elige un valor y avanza paso a paso</h2>
+<p>Quince valores ordenados. Elige qué buscar y pulsa Paso para hacer un sondeo. <strong>Inicio</strong> y <strong>fin</strong> marcan el rango que sigue en juego; la celda resaltada es la del medio, la que se sondea.</p>
+<div class="chips" role="group" aria-label="Buscar"><span class="chips-label">Buscar</span><button type="button" class="chip" data-target="3" aria-pressed="false">3</button><button type="button" class="chip" data-target="35" aria-pressed="false">35</button><button type="button" class="chip" data-target="41" aria-pressed="false">41</button><button type="button" class="chip" data-target="50" aria-pressed="false">50</button><button type="button" class="chip" data-target="74" aria-pressed="false">74</button></div>
+<ol id="cells" class="cells" aria-label="Valores ordenados, posiciones 0 a 14"></ol>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="controls"><button type="button" class="button" id="step">Paso</button><button type="button" class="button ghost" id="run">Hasta el final</button><button type="button" class="button ghost" id="reset">Reiniciar</button></div>
+<dl class="counts"><div><dt>Sondeos de búsqueda binaria</dt><dd id="bin-count">0</dd></div><div><dt>La búsqueda lineal usaría</dt><dd id="lin-count">0</dd></div></dl>
+<p class="scroll-hint" style="display:block">Elige 50, que no está en la lista, para ver cómo la búsqueda demuestra la ausencia. Elige 35 para ver el caso con suerte.</p>
+<script type="application/json" id="demo-text">{"start": "Buscando {t} entre {n} valores ordenados. Pulsa Paso.", "found": "Sondeo {k}: el medio de las posiciones {low}–{high} es la posición {mid}, valor {v}. Es {t}: encontrado.", "less": "Sondeo {k}: el medio de las posiciones {low}–{high} es {v}, menor que {t}. Se descarta junto con todo lo anterior.", "greater": "Sondeo {k}: el medio de las posiciones {low}–{high} es {v}, mayor que {t}. Se descarta junto con todo lo posterior.", "search": "Se busca en las posiciones {newLow}–{newHigh}.", "absent": "No quedan posiciones, así que {t} no está en la lista.", "low": "inicio", "high": "fin", "foundTag": "hallado", "cell": "Posición {i}, valor {v}, {state}", "inState": "en el rango", "midState": "en sondeo", "outState": "descartado", "foundState": "encontrado"}</script>
+</section>
+
+<section>
+<h2>Cómo funciona</h2>
+<p>Supón que la lista está ordenada de menor a mayor y quieres la posición de un valor. Guarda dos posiciones, <code>low</code> y <code>high</code>, que delimitan dónde puede estar todavía el valor. Empieza con la lista completa.</p>
+<ol>
+<li>Mira la posición del medio, <code>mid</code>.</li>
+<li>Si ese valor es el que buscas, terminaste.</li>
+<li>Si es menor que el objetivo, este solo puede estar a su derecha: haz <code>low = mid + 1</code>.</li>
+<li>Si es mayor, solo puede estar a su izquierda: haz <code>high = mid - 1</code>.</li>
+<li>Si <code>low</code> llega a pasar a <code>high</code>, no queda nada por mirar y el valor no está en la lista.</li>
+</ol>
+<p>La demostración de arriba es exactamente este bucle. Nada de esto sirve en una lista desordenada: todo el argumento para descartar la mitad se apoya en el orden. Si tus datos aún no están ordenados, ordenarlos cuesta más que una búsqueda lineal, así que la búsqueda binaria conviene cuando buscas muchas veces en los mismos datos. Mira el <a href="/es/merge-sort">ordenamiento por mezcla</a> y el <a href="/es/quick-sort">ordenamiento rápido</a> para ver cómo se ordena.</p>
+</section>
+<section>
+<h2>Por qué necesita unos log₂ n sondeos</h2>
+<p>Cada sondeo parte el rango a la mitad, redondeando hacia abajo. Si T(n) es el máximo de sondeos para un rango de n valores, entonces T(n) = T(⌊n/2⌋) + 1 con T(1) = 1. Partir 1.000 una y otra vez da 500, 250, 125, 62, 31, 15, 7, 3, 1: nueve divisiones más la última mirada, 10 sondeos. En general T(n) = ⌊log<sub>2</sub> n⌋ + 1, que es la cantidad de dígitos binarios de n.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla, se desplaza hacia los lados"><table id="probes">
+<thead><tr><th scope="col">Valores ordenados</th><th scope="col">Máx. de sondeos binarios</th><th scope="col">Máx. de sondeos lineales</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>4</td><td>10</td></tr>
+<tr><th scope="row">100</th><td>7</td><td>100</td></tr>
+<tr><th scope="row">1.000</th><td>10</td><td>1.000</td></tr>
+<tr><th scope="row">1.000.000</th><td>20</td><td>1.000.000</td></tr>
+<tr><th scope="row">1.000.000.000</th><td>30</td><td>1.000.000.000</td></tr>
+</tbody></table></div>
+<p>Duplicar la lista suma un solo sondeo. Eso es lo que significa O(log n) en la práctica. La misma idea de partir a la mitad explica por qué lo mejor que puede hacer un ordenamiento por comparación es de unos n log n: mira <a href="/data/big-o-by-counting/">cómo se calcula el big-O contando</a> (en inglés).</p>
+</section>
+<section>
+<h2>Los errores que todos cometen</h2>
+<p>La idea se aprende en un minuto y el código tarda años en dejar de salir mal. Estos son los cuatro errores clásicos.</p>
+<ul>
+<li><strong>Desbordamiento en el medio.</strong> <code>mid = (low + high) / 2</code> suma dos posiciones antes de dividir, y en un entero de 32 bits esa suma puede superar 2.147.483.647 en un arreglo enorme y volverse negativa. Escribe <code>mid = low + (high - low) / 2</code>. Este error estuvo años en la propia búsqueda binaria de la biblioteca estándar de Java antes de reportarse en 2006.</li>
+<li><strong>Parar demasiado pronto.</strong> Escribir <code>while (low &lt; high)</code> con <code>high = n - 1</code> se salta el caso en que queda una sola posición y no encuentra un valor que sí está. Usa <code>low &lt;= high</code> con las dos actualizaciones de arriba.</li>
+<li><strong>Una actualización que no achica el rango.</strong> Hacer <code>low = mid</code> o <code>high = mid</code> en vez de <code>mid + 1</code> o <code>mid - 1</code> puede dejar el rango igual, y el bucle no termina nunca. Como <code>mid</code> ya se revisó, el siguiente rango debe excluirlo.</li>
+<li><strong>Mezclar dos convenciones.</strong> Si <code>high</code> es la última posición, el bucle es <code>low &lt;= high</code>. Si <code>high</code> es una posición pasada la última, es <code>low &lt; high</code> y la actualización es <code>high = mid</code>. Las dos son correctas; mezclarlas no.</li>
+</ul>
+<p>Para ver los casos de error por uno, ejecuta la demostración con el primer valor (3), el último (74) y uno que no está (50), y mira dónde terminan <strong>inicio</strong> y <strong>fin</strong>.</p>
+</section>
+<section>
+<h2>Código para copiar</h2>
+<p>Los cuatro usan <code>low &lt;= high</code> y el medio a prueba de desbordamiento. Cada uno devuelve la posición del objetivo, o −1 si no está. Con duplicados devuelven una posición que coincide, no necesariamente la primera.</p>
+<h3>Python</h3>
+<pre tabindex="0"><code>def binary_search(a, target):
+    low, high = 0, len(a) - 1
+    while low &lt;= high:
+        mid = low + (high - low) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1</code></pre>
+<h3>Java</h3>
+<pre tabindex="0"><code>static int binarySearch(int[] a, int target) {
+    int low = 0, high = a.length - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h3>C</h3>
+<pre tabindex="0"><code>int binary_search(const int *a, int n, int target) {
+    int low = 0, high = n - 1;
+    while (low &lt;= high) {
+        int mid = low + (high - low) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] &lt; target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h3>JavaScript</h3>
+<pre tabindex="0"><code>function binarySearch(a, target) {
+  let low = 0, high = a.length - 1;
+  while (low &lt;= high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (a[mid] === target) return mid;
+    if (a[mid] &lt; target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}</code></pre>
+<p>La mayoría de los lenguajes trae una: <code>bisect</code> en Python, <code>Arrays.binarySearch</code> en Java, <code>bsearch</code> en C. Úsalas cuando puedas. Escribe la tuya cuando necesites algo que no dan, como la primera posición que coincide o el primer valor mayor o igual que el objetivo.</p>
+</section>
+<section>
+<h2>Dónde aparece la búsqueda binaria</h2>
+<p>No es solo para listas de números. Cualquier pregunta del tipo «¿es muy chico o muy grande?» sobre un rango ordenado se busca igual: hallar el primer commit que rompió una prueba (<code>git bisect</code>), la velocidad mínima con la que un trabajo termina a tiempo o la raíz cuadrada de un número con cierta precisión. Un <a href="/es/learn/binary-search-tree">árbol binario de búsqueda</a> conserva la misma idea de partir a la mitad en una estructura donde se puede insertar, algo que un arreglo ordenado no hace barato.</p>
+</section>
+
+<section class="method">
+<h2>Cómo lo comprobamos</h2>
+<ul>
+<li>El avance paso a paso de esta página es la misma función que el código de arriba, y la ejecutamos con todos los tamaños de arreglo de 1 a 2.000 valores y con cada objetivo desde por debajo del menor hasta por encima del mayor, presente y ausente. Encontró cada valor presente, informó como ausente cada uno que faltaba y nunca usó más sondeos que la cantidad de dígitos binarios del tamaño del arreglo.</li>
+<li>Los conteos de la tabla son esas cantidades de dígitos: 4, 7, 10, 20 y 30 para 10, 100, 1.000, un millón y mil millones. La columna lineal es el peor caso: un objetivo al final o ausente.</li>
+<li>El error de desbordamiento lo describe Joshua Bloch en «Extra, Extra – Read All About It: Nearly All Binary Searches and Mergesorts are Broken», Google Research Blog, 2 de junio de 2006. El análisis de la búsqueda binaria, con la primera versión publicada que funciona para cualquier tamaño de lista, está en Donald Knuth, <em>The Art of Computer Programming</em>, volumen 3, sección 6.2.1.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Cómo usar esta página</h2>
+<p>Puedes citar, tomar o republicar lo que quieras de aquí. Menciona a <strong>SortingAlgo</strong> y enlaza esta página:<br /><a href="https://sortingalgo.com/es/learn/binary-search/">https://sortingalgo.com/es/learn/binary-search/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/es">SortingAlgo</a> · gratis, sin registro · <a href="/data/big-o-by-counting/">Cómo se calcula el big-O (en inglés)</a> · <a href="/learn/binary-search/" hreflang="en" lang="en">This page in English</a></footer>
+<script src="/learn/binary-search/demo.js" defer></script>
+</body>
+</html>

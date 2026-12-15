@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Joke sorting algorithms, run for real: Stalin sort, bogosort, sleep sort and slowsort · SortingAlgo</title>
+<meta name="description" content="We ran the famous joke sorts on the same numbers SortingAlgo uses. Stalin sort kept 7 of 200 shuffled numbers; slowsort made 114,006,565 comparisons where merge sort made 1,282." />
+<link rel="canonical" href="https://sortingalgo.com/data/joke-sorts/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Joke sorting algorithms, run for real: Stalin sort, bogosort, sleep sort and slowsort" />
+<meta property="og:description" content="We ran the famous joke sorts on the same numbers SortingAlgo uses. Stalin sort kept 7 of 200 shuffled numbers; slowsort made 114,006,565 comparisons where merge sort made 1,282." />
+<meta property="og:url" content="https://sortingalgo.com/data/joke-sorts/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Joke sorting algorithms, run for real","description":"We ran the famous joke sorts on the same numbers SortingAlgo uses. Stalin sort kept 7 of 200 shuffled numbers; slowsort made 114,006,565 comparisons where merge sort made 1,282.","datePublished":"2026-12-06","url":"https://sortingalgo.com/data/joke-sorts/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Data · Joke sorts</p>
+<h1>Joke sorting algorithms, run for real</h1>
+<p class="dek">Sorting memes keep going viral, so we ran the famous joke algorithms on the same lists the visualizer uses and counted what they actually do. Each one breaks a different rule that every real sort keeps, and that's the part worth learning.</p>
+<p class="meta">Published 6 December 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">7 of 200</p>
+<p><strong>Stalin sort</strong> “sorts” a list by deleting every item that's smaller than the last item it kept. On 200 shuffled numbers it kept <strong>7</strong> and threw away <strong>193</strong>. The result is in order. It just isn't your list any more.</p>
+<p class="key-links"><a class="button" href="/race?size=200&input=random&seed=1ka&race=bubble,merge,quick">Watch three real sorts instead</a><a class="button ghost" href="/data/joke-sorts/joke-sorts.csv" download>Download the data (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. Stalin sort: fast, because it deletes the evidence</h2>
+<p>Walk along the list and keep an item only if it's at least as big as the last item you kept. One pass, about n comparisons, and what's left is always in order. The catch is how much is left. On a shuffled list an item survives only if it's bigger than everything before it, and those “record” values get rarer the further you go: on average about ln n + 0.58 survive, roughly 5.9 for 200 numbers. Our 200-number list kept 7.</p>
+<p>It does much better on lists that are almost in order (it kept 184 of 200) and keeps exactly one item of a reversed list. There's a serious version of the same idea: if you want a sorted list by <em>deleting as few items as possible</em>, you're looking for the longest sorted subsequence, which a method called patience sorting finds in n log n steps. On the same shuffled 200 numbers it keeps 26.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Starting order</th><th scope="col">10 items</th><th scope="col">20 items</th><th scope="col">40 items</th><th scope="col">100 items</th><th scope="col">200 items</th><th scope="col">400 items</th></tr></thead>
+<tbody>
+<tr><th scope="row">Random</th><td>4 <span class="of">/ 4</span></td><td>5 <span class="of">/ 7</span></td><td>8 <span class="of">/ 11</span></td><td>2 <span class="of">/ 19</span></td><td>7 <span class="of">/ 26</span></td><td>6 <span class="of">/ 35</span></td></tr>
+<tr><th scope="row">Nearly sorted</th><td>9 <span class="of">/ 9</span></td><td>18 <span class="of">/ 18</span></td><td>36 <span class="of">/ 36</span></td><td>93 <span class="of">/ 93</span></td><td>184 <span class="of">/ 184</span></td><td>370 <span class="of">/ 373</span></td></tr>
+<tr><th scope="row">Reversed</th><td>1 <span class="of">/ 1</span></td><td>1 <span class="of">/ 1</span></td><td>1 <span class="of">/ 1</span></td><td>1 <span class="of">/ 1</span></td><td>1 <span class="of">/ 1</span></td><td>1 <span class="of">/ 1</span></td></tr>
+<tr><th scope="row">Already sorted</th><td>10 <span class="of">/ 10</span></td><td>20 <span class="of">/ 20</span></td><td>40 <span class="of">/ 40</span></td><td>100 <span class="of">/ 100</span></td><td>200 <span class="of">/ 200</span></td><td>400 <span class="of">/ 400</span></td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Items Stalin sort kept / the most any sorted subsequence could keep. Swipe sideways for every size.</p>
+<p><strong>The rule it breaks:</strong> a sort has to hand back every item it was given, just in a different order. Computer scientists say the output must be a <em>permutation</em> of the input.</p>
+</section>
+
+<section>
+<h2>2. Bogosort: shuffle until it happens to be sorted</h2>
+<p>Check whether the list is in order. If not, shuffle it and check again. With n different items there are n! possible orders and only one of them is sorted, so each fair shuffle has a 1 in n! chance and bogosort needs n! shuffles on average. That number explodes. On the visualizer's smallest list, 10 numbers, our run needed <strong>700,098</strong> shuffles and 1,204,113 comparisons (luckier than the 3,628,800 you'd expect on average). Merge sort sorts the same 10 numbers with 23 comparisons.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Items</th><th scope="col">Average shuffles (n!)</th><th scope="col">At a billion shuffles a second</th></tr></thead>
+<tbody>
+<tr><th scope="row">5</th><td>120</td><td>under a second</td></tr>
+<tr><th scope="row">8</th><td>40,320</td><td>under a second</td></tr>
+<tr><th scope="row">10</th><td>3,628,800</td><td>under a second</td></tr>
+<tr><th scope="row">12</th><td>479,001,600</td><td>under a second</td></tr>
+<tr><th scope="row">13</th><td>6,227,020,800</td><td>6 seconds</td></tr>
+<tr><th scope="row">15</th><td>1,307,674,368,000</td><td>22 minutes</td></tr>
+<tr><th scope="row">20</th><td>2,432,902,008,176,640,000</td><td>77 years</td></tr>
+</tbody></table></div>
+<p>The shuffle has to be fair, too. A biased shuffle can make some orders, including the sorted one, rarer than others; see <a href="/data/ai-shuffle-test/">the AI shuffle test</a> for how easily that happens.</p>
+<p><strong>The rule it breaks:</strong> a real sort finishes within a number of steps you can state in advance for every list of a given size. Bogosort's average is finite, but no number of shuffles is guaranteed to be enough.</p>
+</section>
+
+<section>
+<h2>3. Sleep sort: let the clock do it</h2>
+<p>Posted anonymously on 4chan's programming board in 2011: for each number, start a timer that waits that many milliseconds (or seconds), and print the number when its timer goes off. Small numbers wake up first, so they come out in order, and the program never compares two numbers itself.</p>
+<p>Three things go wrong. The time depends on the <em>largest value</em>, not on how many items there are: 200 numbers up to 200 milliseconds finish in about a fifth of a second, but a single 1,000,000 in the list makes everyone wait about 17 minutes. Values closer together than the timer's precision can wake in the wrong order, especially when the computer is busy. And negative numbers can't wait a negative time. The comparisons don't disappear either: the operating system has to keep every waiting timer in order of its wake-up time, so the sorting still happens, just inside the system's scheduler.</p>
+<p><strong>The rule it breaks:</strong> a sort's answer has to depend only on the values, not on how fast the machine happens to be running.</p>
+</section>
+
+<section>
+<h2>4. Slowsort: correct, and slow on purpose</h2>
+<p>Andrei Broder and Jorge Stolfi published slowsort in 1984 as a parody of “divide and conquer”, which they called <em>multiply and surrender</em>. Sort the first half, sort the second half, move the larger of the two halves' last items to the end, then sort everything except that last item, all over again, the same way. Unlike the other jokes it always gives the right answer. It just takes a remarkably long time: on 200 numbers it made <strong>114,006,565</strong> comparisons. Bubble sort, the usual “slow” example, made 19,764; merge sort made 1,282.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Items</th><th scope="col">Slowsort</th><th scope="col">Bubble sort</th><th scope="col">Merge sort</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>82</td><td><a href="/bubble-sort?size=10&input=random&seed=1ka">45</a></td><td><a href="/merge-sort?size=10&input=random&seed=1ka">23</a></td></tr>
+<tr><th scope="row">20</th><td>933</td><td><a href="/bubble-sort?size=20&input=random&seed=1ka">190</a></td><td><a href="/merge-sort?size=20&input=random&seed=1ka">64</a></td></tr>
+<tr><th scope="row">40</th><td>17,194</td><td><a href="/bubble-sort?size=40&input=random&seed=1ka">744</a></td><td><a href="/merge-sort?size=40&input=random&seed=1ka">163</a></td></tr>
+<tr><th scope="row">100</th><td>1,795,978</td><td><a href="/bubble-sort?size=100&input=random&seed=1ka">4,884</a></td><td><a href="/merge-sort?size=100&input=random&seed=1ka">548</a></td></tr>
+<tr><th scope="row">200</th><td>114,006,565</td><td><a href="/bubble-sort?size=200&input=random&seed=1ka">19,764</a></td><td><a href="/merge-sort?size=200&input=random&seed=1ka">1,282</a></td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Comparisons on the same shuffled lists. Tap a bubble or merge count to replay that run.</p>
+<p>Its work follows the recurrence T(n) = 2T(n/2) + T(n − 1) + 1, which grows faster than any power of n: slowsort isn't even polynomial. It also never stops early, so it makes exactly the same number of comparisons on a list that's already sorted. If recurrences are new to you, <a href="/data/big-o-by-counting/">working out big-O by counting</a> walks through merge sort's.</p>
+<p><strong>The rule it bends:</strong> none, technically. It's a real sort, and a reminder that “correct” and “fast” are separate questions.</p>
+</section>
+
+<section>
+<h2>What the jokes have in common</h2>
+<p>Each one fails exactly one test that every algorithm in the visualizer passes: keep every item (Stalin sort), finish in a bounded number of steps (bogosort), depend only on the values (sleep sort), and don't waste work you've already done (slowsort). They're a quick way to check whether you can say what makes a sort a sort. To see the real ones side by side, <a href="/race?size=200&input=random&seed=1ka&race=bubble,merge,quick">race bubble, merge and quick sort on the same 200 numbers</a>.</p>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>Every list comes from the visualizer's own generator with seed 1ka, the same lists as the site's other data pages. Bubble and merge sort counts come from the code that animates them on SortingAlgo.</li>
+<li>Stalin sort keeps an item when it is greater than or equal to the last item kept. The “most any sorted subsequence could keep” is the longest non-decreasing subsequence, found by patience sorting. The average-survivors figure is the harmonic number H(n), the expected number of left-to-right maxima in a random order.</li>
+<li>Bogosort checks neighbours left to right, stopping at the first pair out of order, and shuffles with Fisher-Yates using the site's seeded random numbers. One run on 10 items; the table's times assume a billion shuffles a second, which is generous.</li>
+<li>Slowsort follows Broder and Stolfi, “Pessimal Algorithms and Simplexity Analysis”, <em>ACM SIGACT News</em> 16(3), 1984 (<a href="https://doi.org/10.1145/990534.990536">doi:10.1145/990534.990536</a>). Sleep sort isn't counted: it has no comparisons of its own to count.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/joke-sorts/">https://sortingalgo.com/data/joke-sorts/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

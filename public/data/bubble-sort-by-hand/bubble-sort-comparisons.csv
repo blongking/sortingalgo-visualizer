@@ -1,0 +1,6 @@
+size,seed,comparisons_inner_loop_to_n_minus_1,comparisons_inner_loop_to_n_minus_1_minus_i,site_bubble_sort_random,site_bubble_sort_sorted,replay_url
+10,1ka,81,45,45,9,https://sortingalgo.com/bubble-sort?size=10&input=random&seed=1ka
+20,1ka,361,190,190,19,https://sortingalgo.com/bubble-sort?size=20&input=random&seed=1ka
+100,1ka,9801,4950,4884,99,https://sortingalgo.com/bubble-sort?size=100&input=random&seed=1ka
+200,1ka,39601,19900,19764,199,https://sortingalgo.com/bubble-sort?size=200&input=random&seed=1ka
+400,1ka,159201,79800,79629,399,https://sortingalgo.com/bubble-sort?size=400&input=random&seed=1ka

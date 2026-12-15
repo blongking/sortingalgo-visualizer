@@ -1,0 +1,10 @@
+algorithm,best,average,worst,extra_memory,stable,ops_200_random,ops_200_nearlySorted,ops_200_reversed,ops_200_sorted,ops_200_fewUnique,work_swing_max_over_min,named_in_specs,page_url
+Selection sort,O(n²),O(n²),O(n²),O(1),no,20093,19918,20000,19900,20055,1.01,Not named in the GCSE or A-level specifications we checked,https://sortingalgo.com/selection-sort
+Insertion sort,O(n),O(n²),O(n²),O(1),yes,20390,235,39800,199,17035,200.00,"GCSE: OCR · A level: OCR, WJEC Eduqas",https://sortingalgo.com/insertion-sort
+Bubble sort,O(n),O(n²),O(n²),O(1),yes,29863,612,39800,199,27284,200.00,"GCSE: AQA, OCR, Pearson Edexcel, WJEC Eduqas · A level: AQA, OCR, WJEC Eduqas",https://sortingalgo.com/bubble-sort
+Cocktail shaker sort,O(n),O(n²),O(n²),O(1),yes,24848,612,39800,199,24041,200.00,Not named in the GCSE or A-level specifications we checked,https://sortingalgo.com/cocktail-shaker-sort
+Shell sort,O(n log n),unknown,O(n²),O(1),no,3276,1239,2248,1203,1911,2.72,Not named in the GCSE or A-level specifications we checked,https://sortingalgo.com/shell-sort
+Quick sort,O(n log n),O(n log n),O(n²),O(log n)–O(n),no,2033,18562,20000,19900,4922,9.84,"A level: OCR, WJEC Eduqas",https://sortingalgo.com/quick-sort
+Merge sort,O(n log n),O(n log n),O(n log n),O(n),yes,2826,2290,2356,2276,2746,1.24,"GCSE: AQA, OCR, Pearson Edexcel, WJEC Eduqas · A level: AQA, OCR",https://sortingalgo.com/merge-sort
+Heap sort,O(n log n),O(n log n),O(n log n),O(1),no,3813,4057,3481,4075,3195,1.28,Not named in the GCSE or A-level specifications we checked,https://sortingalgo.com/heap-sort
+Radix sort,O(d·(n+b)),O(d·(n+b)),O(d·(n+b)),O(n + b),yes,600,600,600,600,400,1.50,Not named in the GCSE or A-level specifications we checked,https://sortingalgo.com/radix-sort

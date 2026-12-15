@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How much work does each sorting algorithm do? We counted every step · SortingAlgo</title>
+<meta name="description" content="Nine sorting algorithms, five kinds of input, every comparison, swap and write counted. On 200 numbers already in order, insertion sort needs 199 steps; quick sort needs 19,900." />
+<link rel="canonical" href="https://sortingalgo.com/data/how-much-work/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="How much work does each sorting algorithm do? We counted every step" />
+<meta property="og:description" content="Nine sorting algorithms, five kinds of input, every comparison, swap and write counted. On 200 numbers already in order, insertion sort needs 199 steps; quick sort needs 19,900." />
+<meta property="og:url" content="https://sortingalgo.com/data/how-much-work/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How much work does each sorting algorithm do? We counted every step","description":"Nine sorting algorithms, five kinds of input, every comparison, swap and write counted. On 200 numbers already in order, insertion sort needs 199 steps; quick sort needs 19,900.","datePublished":"2026-11-12","url":"https://sortingalgo.com/data/how-much-work/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Data · Computer Science Education Week</p>
+<h1>How much work does each sorting algorithm do? We counted every step</h1>
+<p class="dek">We ran nine sorting algorithms on the same 200 numbers, in five different starting orders, and counted every comparison, swap and write. The algorithm that wins depends far more on the input than most students expect.</p>
+<p class="meta">Published 12 November 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">100×</p>
+<p>On a list of 200 numbers that is <strong>already in order</strong>, insertion sort is finished after <strong>199</strong> comparisons. Quick sort, the version that picks the last item as its pivot, makes <strong>19,900</strong>: 100 times as many.</p>
+<p class="key-links"><a class="button" href="/race?size=200&input=sorted&seed=1ka&race=insertion,quick">Watch the race</a><a class="button ghost" href="/data/how-much-work/sorting-work-counts.csv" download>Download the data (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. A “fast” sort can be the slowest on an easy list</h2>
+<p>Quick sort is usually taught as the fast one, and on shuffled numbers it is: 2,033 operations for 200 random values, the fewest of any algorithm here that compares items. But this version always picks the last item as its pivot. When the list is already in order, every split is lopsided and it compares almost every pair: 19,900 comparisons, exactly the same as selection sort.</p>
+<p>Insertion sort is the opposite. It looks slow on random input, but on a sorted list it checks each neighbour once and stops: 199 comparisons.</p>
+<figure class="chart">
+  <figcaption>Total operations to sort 200 numbers that are already in order</figcaption>
+  <ol class="bars">
+    <li class="hi"><span class="bar-label">Insertion sort</span><span class="bar-track"><span class="bar-fill" style="width:1.00%"></span></span><span class="bar-value">199</span></li>
+    <li><span class="bar-label">Bubble sort</span><span class="bar-track"><span class="bar-fill" style="width:1.00%"></span></span><span class="bar-value">199</span></li>
+    <li><span class="bar-label">Cocktail shaker sort</span><span class="bar-track"><span class="bar-fill" style="width:1.00%"></span></span><span class="bar-value">199</span></li>
+    <li><span class="bar-label">Radix sort</span><span class="bar-track"><span class="bar-fill" style="width:3.02%"></span></span><span class="bar-value">600</span></li>
+    <li><span class="bar-label">Shell sort</span><span class="bar-track"><span class="bar-fill" style="width:6.05%"></span></span><span class="bar-value">1,203</span></li>
+    <li><span class="bar-label">Merge sort</span><span class="bar-track"><span class="bar-fill" style="width:11.44%"></span></span><span class="bar-value">2,276</span></li>
+    <li><span class="bar-label">Heap sort</span><span class="bar-track"><span class="bar-fill" style="width:20.48%"></span></span><span class="bar-value">4,075</span></li>
+    <li><span class="bar-label">Selection sort</span><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span><span class="bar-value">19,900</span></li>
+    <li class="hi"><span class="bar-label">Quick sort</span><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span><span class="bar-value">19,900</span></li>
+  </ol>
+  <p class="chart-unit">Operations = comparisons + swaps + writes. Shorter is less work.</p>
+</figure>
+</section>
+
+<section>
+<h2>2. “Nearly sorted” is where insertion sort shines</h2>
+<p>Real lists are often almost in order: a leaderboard after one more game, a register with a few late additions. We took the sorted list and made 20 random swaps of neighbouring numbers (one for every ten items). Insertion sort needed <strong>235</strong> operations. Quick sort needed <strong>18,562</strong>, about 79 times as many.</p>
+<figure class="chart">
+  <figcaption>Total operations to sort 200 nearly sorted numbers</figcaption>
+  <ol class="bars">
+    <li class="hi"><span class="bar-label">Insertion sort</span><span class="bar-track"><span class="bar-fill" style="width:1.18%"></span></span><span class="bar-value">235</span></li>
+    <li><span class="bar-label">Radix sort</span><span class="bar-track"><span class="bar-fill" style="width:3.01%"></span></span><span class="bar-value">600</span></li>
+    <li><span class="bar-label">Bubble sort</span><span class="bar-track"><span class="bar-fill" style="width:3.07%"></span></span><span class="bar-value">612</span></li>
+    <li><span class="bar-label">Cocktail shaker sort</span><span class="bar-track"><span class="bar-fill" style="width:3.07%"></span></span><span class="bar-value">612</span></li>
+    <li><span class="bar-label">Shell sort</span><span class="bar-track"><span class="bar-fill" style="width:6.22%"></span></span><span class="bar-value">1,239</span></li>
+    <li><span class="bar-label">Merge sort</span><span class="bar-track"><span class="bar-fill" style="width:11.50%"></span></span><span class="bar-value">2,290</span></li>
+    <li><span class="bar-label">Heap sort</span><span class="bar-track"><span class="bar-fill" style="width:20.37%"></span></span><span class="bar-value">4,057</span></li>
+    <li class="hi"><span class="bar-label">Quick sort</span><span class="bar-track"><span class="bar-fill" style="width:93.19%"></span></span><span class="bar-value">18,562</span></li>
+    <li><span class="bar-label">Selection sort</span><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span><span class="bar-value">19,918</span></li>
+  </ol>
+  <p class="chart-unit">Operations = comparisons + swaps + writes.</p>
+</figure>
+</section>
+
+<section>
+<h2>3. On shuffled numbers, bubble sort does 15 times the work of quick sort</h2>
+<p>On 200 random values, bubble sort needed 29,863 operations; merge sort needed 2,826 and quick sort 2,033. Reverse the list and the gap widens: bubble sort makes 39,800 operations against merge sort's 2,356.</p>
+<figure class="chart">
+  <figcaption>Total operations to sort 200 random numbers</figcaption>
+  <ol class="bars">
+    <li><span class="bar-label">Radix sort</span><span class="bar-track"><span class="bar-fill" style="width:2.01%"></span></span><span class="bar-value">600</span></li>
+    <li class="hi"><span class="bar-label">Quick sort</span><span class="bar-track"><span class="bar-fill" style="width:6.81%"></span></span><span class="bar-value">2,033</span></li>
+    <li class="hi"><span class="bar-label">Merge sort</span><span class="bar-track"><span class="bar-fill" style="width:9.46%"></span></span><span class="bar-value">2,826</span></li>
+    <li><span class="bar-label">Shell sort</span><span class="bar-track"><span class="bar-fill" style="width:10.97%"></span></span><span class="bar-value">3,276</span></li>
+    <li><span class="bar-label">Heap sort</span><span class="bar-track"><span class="bar-fill" style="width:12.77%"></span></span><span class="bar-value">3,813</span></li>
+    <li><span class="bar-label">Selection sort</span><span class="bar-track"><span class="bar-fill" style="width:67.28%"></span></span><span class="bar-value">20,093</span></li>
+    <li><span class="bar-label">Insertion sort</span><span class="bar-track"><span class="bar-fill" style="width:68.28%"></span></span><span class="bar-value">20,390</span></li>
+    <li><span class="bar-label">Cocktail shaker sort</span><span class="bar-track"><span class="bar-fill" style="width:83.21%"></span></span><span class="bar-value">24,848</span></li>
+    <li class="hi"><span class="bar-label">Bubble sort</span><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span><span class="bar-value">29,863</span></li>
+  </ol>
+  <p class="chart-unit">Operations = comparisons + swaps + writes.</p>
+</figure>
+</section>
+
+<section>
+<h2>4. Double the list, and bubble sort's work goes up four times</h2>
+<p>Going from 200 to 400 random numbers multiplied bubble sort's work by 4.0 and insertion sort's by 3.9, while merge sort's grew by 2.3 and quick sort's by 2.4. That is the difference between n² and n log n that GCSE and A-level students are asked to explain, measured instead of memorised.</p>
+<figure class="chart">
+  <figcaption>Bubble sort vs merge sort: total operations on random lists of growing size</figcaption>
+  <ol class="bars">
+    <li class="hi"><span class="bar-label">10 · bubble</span><span class="bar-track"><span class="bar-fill" style="width:0.60%"></span></span><span class="bar-value">70</span></li>
+    <li><span class="bar-label">10 · merge</span><span class="bar-track"><span class="bar-fill" style="width:0.60%"></span></span><span class="bar-value">57</span></li>
+    <li class="hi"><span class="bar-label">20 · bubble</span><span class="bar-track"><span class="bar-fill" style="width:0.60%"></span></span><span class="bar-value">295</span></li>
+    <li><span class="bar-label">20 · merge</span><span class="bar-track"><span class="bar-fill" style="width:0.60%"></span></span><span class="bar-value">152</span></li>
+    <li class="hi"><span class="bar-label">40 · bubble</span><span class="bar-track"><span class="bar-fill" style="width:0.88%"></span></span><span class="bar-value">1,052</span></li>
+    <li><span class="bar-label">40 · merge</span><span class="bar-track"><span class="bar-fill" style="width:0.60%"></span></span><span class="bar-value">379</span></li>
+    <li class="hi"><span class="bar-label">100 · bubble</span><span class="bar-track"><span class="bar-fill" style="width:6.24%"></span></span><span class="bar-value">7,463</span></li>
+    <li><span class="bar-label">100 · merge</span><span class="bar-track"><span class="bar-fill" style="width:1.02%"></span></span><span class="bar-value">1,220</span></li>
+    <li class="hi"><span class="bar-label">200 · bubble</span><span class="bar-track"><span class="bar-fill" style="width:24.97%"></span></span><span class="bar-value">29,863</span></li>
+    <li><span class="bar-label">200 · merge</span><span class="bar-track"><span class="bar-fill" style="width:2.36%"></span></span><span class="bar-value">2,826</span></li>
+    <li class="hi"><span class="bar-label">400 · bubble</span><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span><span class="bar-value">119,595</span></li>
+    <li><span class="bar-label">400 · merge</span><span class="bar-track"><span class="bar-fill" style="width:5.40%"></span></span><span class="bar-value">6,461</span></li>
+  </ol>
+  <p class="chart-unit">Same random list for both algorithms at each size.</p>
+</figure>
+</section>
+
+<section>
+<h2>5. Radix sort never compares two items</h2>
+<p>Radix sort sorts by digits instead: ones, then tens, then hundreds. On 200 numbers up to 200 that is three passes of 200 placements: 600 writes whether the list starts random, sorted, reversed or nearly sorted, and no comparisons at all. (It still reads each digit, which our count doesn't include; see the method below.)</p>
+</section>
+
+<section>
+<h2>All the numbers</h2>
+<p>Total operations (comparisons + swaps + writes) for 200 numbers. Tap any number to replay that exact run in the visualizer.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Algorithm</th><th scope="col">Random</th><th scope="col">Nearly sorted</th><th scope="col">Reversed</th><th scope="col">Already sorted</th><th scope="col">Few unique values</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/selection-sort">Selection sort</a></th><td><a href="/selection-sort?size=200&input=random&seed=1ka">20,093</a></td><td><a href="/selection-sort?size=200&input=nearlySorted&seed=1ka">19,918</a></td><td><a href="/selection-sort?size=200&input=reversed&seed=1ka">20,000</a></td><td><a href="/selection-sort?size=200&input=sorted&seed=1ka">19,900</a></td><td><a href="/selection-sort?size=200&input=fewUnique&seed=1ka">20,055</a></td></tr>
+<tr><th scope="row"><a href="/insertion-sort">Insertion sort</a></th><td><a href="/insertion-sort?size=200&input=random&seed=1ka">20,390</a></td><td><a href="/insertion-sort?size=200&input=nearlySorted&seed=1ka">235</a></td><td><a href="/insertion-sort?size=200&input=reversed&seed=1ka">39,800</a></td><td><a href="/insertion-sort?size=200&input=sorted&seed=1ka">199</a></td><td><a href="/insertion-sort?size=200&input=fewUnique&seed=1ka">17,035</a></td></tr>
+<tr><th scope="row"><a href="/bubble-sort">Bubble sort</a></th><td><a href="/bubble-sort?size=200&input=random&seed=1ka">29,863</a></td><td><a href="/bubble-sort?size=200&input=nearlySorted&seed=1ka">612</a></td><td><a href="/bubble-sort?size=200&input=reversed&seed=1ka">39,800</a></td><td><a href="/bubble-sort?size=200&input=sorted&seed=1ka">199</a></td><td><a href="/bubble-sort?size=200&input=fewUnique&seed=1ka">27,284</a></td></tr>
+<tr><th scope="row"><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></th><td><a href="/cocktail-shaker-sort?size=200&input=random&seed=1ka">24,848</a></td><td><a href="/cocktail-shaker-sort?size=200&input=nearlySorted&seed=1ka">612</a></td><td><a href="/cocktail-shaker-sort?size=200&input=reversed&seed=1ka">39,800</a></td><td><a href="/cocktail-shaker-sort?size=200&input=sorted&seed=1ka">199</a></td><td><a href="/cocktail-shaker-sort?size=200&input=fewUnique&seed=1ka">24,041</a></td></tr>
+<tr><th scope="row"><a href="/shell-sort">Shell sort</a></th><td><a href="/shell-sort?size=200&input=random&seed=1ka">3,276</a></td><td><a href="/shell-sort?size=200&input=nearlySorted&seed=1ka">1,239</a></td><td><a href="/shell-sort?size=200&input=reversed&seed=1ka">2,248</a></td><td><a href="/shell-sort?size=200&input=sorted&seed=1ka">1,203</a></td><td><a href="/shell-sort?size=200&input=fewUnique&seed=1ka">1,911</a></td></tr>
+<tr><th scope="row"><a href="/quick-sort">Quick sort</a></th><td><a href="/quick-sort?size=200&input=random&seed=1ka">2,033</a></td><td><a href="/quick-sort?size=200&input=nearlySorted&seed=1ka">18,562</a></td><td><a href="/quick-sort?size=200&input=reversed&seed=1ka">20,000</a></td><td><a href="/quick-sort?size=200&input=sorted&seed=1ka">19,900</a></td><td><a href="/quick-sort?size=200&input=fewUnique&seed=1ka">4,922</a></td></tr>
+<tr><th scope="row"><a href="/merge-sort">Merge sort</a></th><td><a href="/merge-sort?size=200&input=random&seed=1ka">2,826</a></td><td><a href="/merge-sort?size=200&input=nearlySorted&seed=1ka">2,290</a></td><td><a href="/merge-sort?size=200&input=reversed&seed=1ka">2,356</a></td><td><a href="/merge-sort?size=200&input=sorted&seed=1ka">2,276</a></td><td><a href="/merge-sort?size=200&input=fewUnique&seed=1ka">2,746</a></td></tr>
+<tr><th scope="row"><a href="/heap-sort">Heap sort</a></th><td><a href="/heap-sort?size=200&input=random&seed=1ka">3,813</a></td><td><a href="/heap-sort?size=200&input=nearlySorted&seed=1ka">4,057</a></td><td><a href="/heap-sort?size=200&input=reversed&seed=1ka">3,481</a></td><td><a href="/heap-sort?size=200&input=sorted&seed=1ka">4,075</a></td><td><a href="/heap-sort?size=200&input=fewUnique&seed=1ka">3,195</a></td></tr>
+<tr><th scope="row"><a href="/radix-sort">Radix sort</a></th><td><a href="/radix-sort?size=200&input=random&seed=1ka">600</a></td><td><a href="/radix-sort?size=200&input=nearlySorted&seed=1ka">600</a></td><td><a href="/radix-sort?size=200&input=reversed&seed=1ka">600</a></td><td><a href="/radix-sort?size=200&input=sorted&seed=1ka">600</a></td><td><a href="/radix-sort?size=200&input=fewUnique&seed=1ka">400</a></td></tr>
+</tbody>
+</table></div>
+<p class="scroll-hint">Swipe the table sideways to see all five starting orders.</p>
+<p>The <a href="/data/how-much-work/sorting-work-counts.csv" download>CSV</a> has comparisons, swaps and writes separately, for every algorithm, input order and size from 10 to 400 (270 runs), each with its replay link.</p>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>Every count comes from the same code that animates the sorts on SortingAlgo. We ran each algorithm and counted the steps it takes: a <strong>comparison</strong> is one check of two items, a <strong>swap</strong> exchanges two items, and a <strong>write</strong> places one item (merge sort and radix sort move items rather than swap them).</li>
+<li>These are counts of operations, not timings. They don't depend on the computer, the browser or the programming language.</li>
+<li>Lists: 200 numbers, made with a fixed seed (1ka) so anyone can reproduce them. <em>Random</em> is the numbers 1–200 shuffled. <em>Nearly sorted</em> is 1–200 in order after 20 random swaps of neighbours. <em>Reversed</em> is 200 down to 1. <em>Few unique values</em> uses five values, repeated.</li>
+<li>Quick sort uses the last item of each section as its pivot (Lomuto partition). Versions that pick a random or middle pivot behave much better on sorted input; the visualizer shows the last-item version because it is the easiest to follow step by step.</li>
+<li>Bubble sort stops early after a pass with no swaps. Radix sort's digit checks are not counted as comparisons, because it never compares two items with each other.</li>
+<li>One seed is one list. Another shuffle gives slightly different numbers, but the same pattern.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/how-much-work/">https://sortingalgo.com/data/how-much-work/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

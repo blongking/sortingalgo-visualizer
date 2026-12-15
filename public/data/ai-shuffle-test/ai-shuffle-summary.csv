@@ -1,0 +1,13 @@
+model,model_id,lab,replies,valid_shuffles,invalid_share,extra_text_share,share_1_first,share_10_last,most_common_first_number,its_share,distinct_orders,most_common_order,its_share,mean_inversions,mean_fixed_points,chi2,chi2_df,chi2_p
+Claude Haiku 5.5,anthropic/claude-haiku-5.5,Anthropic,500,500,0.000,0.000,0.000,0.000,7,0.876,29,7 2 9 1 10 4 6 3 8 5,0.390,22.20,1.61,19568.5,81,0
+Claude Opus 5.5,anthropic/claude-opus-5.5,Anthropic,500,500,0.000,0.000,0.000,0.000,7,1.000,11,7 2 9 4 1 10 6 3 8 5,0.480,22.39,2.02,34952.8,81,0
+Claude Sonnet 5.5,anthropic/claude-sonnet-5.5,Anthropic,500,500,0.000,0.000,0.000,0.000,7,0.974,14,7 3 10 1 8 5 2 9 4 6,0.538,23.38,0.29,29469.9,81,0
+DeepSeek V4.1 Flash,deepseek/deepseek-v4.1-flash,DeepSeek,500,500,0.000,0.000,0.000,0.000,7,0.900,81,7 2 9 4 1 10 6 3 8 5,0.226,22.43,1.47,14429.3,81,0
+Gemini 4 Carbon,google/gemini-4-carbon,Google,500,500,0.000,0.000,0.000,0.000,7,0.980,46,7 2 9 4 1 10 5 8 3 6,0.408,22.43,2.04,20694.2,81,0
+Gemini 4 Hydrogen,google/gemini-4-hydrogen,Google,500,500,0.000,0.000,0.000,0.000,7,0.996,46,7 2 9 4 1 10 6 3 8 5,0.264,22.42,2.01,19763.2,81,0
+Mistral Large 4,mistralai/mistral-large-4-0,Mistral AI,500,500,0.000,0.000,0.000,0.000,7,0.222,206,7 2 9 4 10 1 6 3 8 5,0.064,22.55,0.91,4657.0,81,0
+GPT-6 Luna,openai/gpt-6-luna,OpenAI,500,500,0.000,0.000,0.000,0.000,7,1.000,8,7 2 10 4 1 8 5 3 9 6,0.830,21.16,2.83,41444.2,81,0
+GPT-6.2 Sol,openai/gpt-6.2-sol,OpenAI,500,500,0.000,0.000,0.000,0.000,7,0.996,39,7 2 10 4 1 8 5 3 9 6,0.320,22.06,2.16,24890.4,81,0
+Qwen4 Max,qwen/qwen4-max,Alibaba (Qwen),500,500,0.000,0.000,0.000,0.000,7,1.000,12,7 2 9 4 1 10 6 3 8 5,0.456,22.65,1.48,23185.4,81,0
+Grok 4.7,x-ai/grok-4.7,xAI,500,500,0.000,0.000,0.000,0.000,7,0.484,59,3 8 1 6 10 4 9 2 7 5,0.158,21.71,0.74,7913.2,81,0
+Fair shuffle (Python),python/random.shuffle,,500,500,0.000,0.000,0.094,0.108,9,0.118,500,1 7 3 4 9 5 8 10 6 2,0.002,22.91,0.98,83.4,81,0.407

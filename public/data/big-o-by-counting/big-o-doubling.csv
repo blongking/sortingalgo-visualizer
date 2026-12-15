@@ -1,0 +1,28 @@
+algorithm,input_order,big_o_average,ops_100,ops_200,ops_400,ratio_200_to_400,replay_url_200
+selection,random,n²,5041,20093,80196,3.991,https://sortingalgo.com/selection-sort?size=200&input=random&seed=1ka
+bubble,random,n²,7463,29863,119595,4.005,https://sortingalgo.com/bubble-sort?size=200&input=random&seed=1ka
+cocktail,random,n²,6254,24848,99263,3.995,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=random&seed=1ka
+insertion,random,n² (n when sorted),5250,20390,80329,3.940,https://sortingalgo.com/insertion-sort?size=200&input=random&seed=1ka
+shell,random,unknown (n² worst),1345,3276,8113,2.476,https://sortingalgo.com/shell-sort?size=200&input=random&seed=1ka
+quick,random,n log n (n² when sorted),808,2033,4808,2.365,https://sortingalgo.com/quick-sort?size=200&input=random&seed=1ka
+merge,random,n log n,1220,2826,6461,2.286,https://sortingalgo.com/merge-sort?size=200&input=random&seed=1ka
+heap,random,n log n,1598,3813,8840,2.318,https://sortingalgo.com/heap-sort?size=200&input=random&seed=1ka
+radix,random,d·n (d = digits),300,600,1200,2.000,https://sortingalgo.com/radix-sort?size=200&input=random&seed=1ka
+selection,sorted,n²,4950,19900,79800,4.010,https://sortingalgo.com/selection-sort?size=200&input=sorted&seed=1ka
+bubble,sorted,n²,99,199,399,2.005,https://sortingalgo.com/bubble-sort?size=200&input=sorted&seed=1ka
+cocktail,sorted,n²,99,199,399,2.005,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=sorted&seed=1ka
+insertion,sorted,n² (n when sorted),99,199,399,2.005,https://sortingalgo.com/insertion-sort?size=200&input=sorted&seed=1ka
+shell,sorted,unknown (n² worst),503,1203,2803,2.330,https://sortingalgo.com/shell-sort?size=200&input=sorted&seed=1ka
+quick,sorted,n log n (n² when sorted),4950,19900,79800,4.010,https://sortingalgo.com/quick-sort?size=200&input=sorted&seed=1ka
+merge,sorted,n log n,988,2276,5152,2.264,https://sortingalgo.com/merge-sort?size=200&input=sorted&seed=1ka
+heap,sorted,n log n,1721,4075,9356,2.296,https://sortingalgo.com/heap-sort?size=200&input=sorted&seed=1ka
+radix,sorted,d·n (d = digits),300,600,1200,2.000,https://sortingalgo.com/radix-sort?size=200&input=sorted&seed=1ka
+selection,reversed,n²,5000,20000,80000,4.000,https://sortingalgo.com/selection-sort?size=200&input=reversed&seed=1ka
+bubble,reversed,n²,9900,39800,159600,4.010,https://sortingalgo.com/bubble-sort?size=200&input=reversed&seed=1ka
+cocktail,reversed,n²,9900,39800,159600,4.010,https://sortingalgo.com/cocktail-shaker-sort?size=200&input=reversed&seed=1ka
+insertion,reversed,n² (n when sorted),9900,39800,159600,4.010,https://sortingalgo.com/insertion-sort?size=200&input=reversed&seed=1ka
+shell,reversed,unknown (n² worst),928,2248,5288,2.352,https://sortingalgo.com/shell-sort?size=200&input=reversed&seed=1ka
+quick,reversed,n log n (n² when sorted),5000,20000,80000,4.000,https://sortingalgo.com/quick-sort?size=200&input=reversed&seed=1ka
+merge,reversed,n log n,1028,2356,5312,2.255,https://sortingalgo.com/merge-sort?size=200&input=reversed&seed=1ka
+heap,reversed,n log n,1460,3481,8174,2.348,https://sortingalgo.com/heap-sort?size=200&input=reversed&seed=1ka
+radix,reversed,d·n (d = digits),300,600,1200,2.000,https://sortingalgo.com/radix-sort?size=200&input=reversed&seed=1ka

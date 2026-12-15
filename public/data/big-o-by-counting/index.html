@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to work out an algorithm's big-O: count the steps, then double the list · SortingAlgo</title>
+<meta name="description" content="Count the loops, write the recurrence, then check it: double the list and the work goes up ×4 for n², ×2 for n and a little over ×2 for n log n. Measured on nine sorting algorithms." />
+<link rel="canonical" href="https://sortingalgo.com/data/big-o-by-counting/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="How to work out an algorithm's big-O: count the steps, then double the list" />
+<meta property="og:description" content="Count the loops, write the recurrence, then check it: double the list and the work goes up ×4 for n², ×2 for n and a little over ×2 for n log n. Measured on nine sorting algorithms." />
+<meta property="og:url" content="https://sortingalgo.com/data/big-o-by-counting/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to work out an algorithm's big-O: count the steps, then double the list","description":"Count the loops, write the recurrence, then check it: double the list and the work goes up ×4 for n², ×2 for n and a little over ×2 for n log n. Measured on nine sorting algorithms.","datePublished":"2026-12-06","url":"https://sortingalgo.com/data/big-o-by-counting/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Explainer · Big-O</p>
+<h1>How to work out an algorithm's big-O: count the steps, then double the list</h1>
+<p class="dek">Big-O stops being a label to memorise once you count the steps yourself. Here is the method, the mix-ups behind most arguments about it, and a test you can run on any algorithm: double the input and see what happens to the work.</p>
+<p class="meta">Published 6 December 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">×4.0</p>
+<p>Double a random list from 200 to 400 numbers and <strong>bubble sort</strong> does 4.0 times the work: the signature of n². <strong>Merge sort</strong> does 2.29 times the work, a little over double: the signature of n log n.</p>
+<p class="key-links"><a class="button" href="/race?size=200&input=random&seed=1ka&race=bubble,merge">Race them on 200 numbers</a><a class="button ghost" href="/data/big-o-by-counting/big-o-doubling.csv" download>Download the doubling data (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. What big-O measures, and what it doesn't</h2>
+<p>Big-O describes how the work grows <strong>as the input grows without limit</strong>. It is not a stopwatch time, and it is not the work for one particular size. That second point settles a common argument: if a problem caps the input (say, numbers below a billion), then any correct program finishes within some fixed number of steps for every allowed input, so in a strict sense everything becomes O(1). That's true and useless, which is why complexity is stated in terms of n as it keeps growing. A solution that leans on a size limit is fast for that limit; its big-O still describes what happens past it.</p>
+<p>Big-O also drops constant factors and smaller terms. An algorithm that does 3n² + 5n + 40 steps is O(n²), because once n is large the n² term is all that matters.</p>
+</section>
+
+<section>
+<h2>2. Count the loops: one after another adds, one inside another multiplies</h2>
+<p>Most of the time you can read the big-O straight off the code. Two loops that run one after the other cost their sum; a loop inside a loop costs their product.</p>
+<p>Take <a href="/selection-sort">selection sort</a>. The outer loop visits each position; the inner loop scans everything after it for the smallest value. The inner loop runs n − 1 times, then n − 2, and so on down to 1. Add those up and you get n(n − 1)/2 comparisons, which is O(n²). It isn't an estimate: on 200 numbers the site's own run makes exactly <strong>19,900</strong> comparisons, and 200 × 199 / 2 = 19,900. <a href="/selection-sort?size=200&input=random&seed=1ka">Step through that run</a> and watch the inner scan shrink by one each pass.</p>
+<p>Graph algorithms use two letters because the input has two sizes: V vertices and E edges. O(V + E) means the algorithm does something once per vertex and, separately, once per edge, as <a href="/learn/topological-sort">topological sort</a> does when it removes each vertex and crosses each edge once. O(V·E) would mean that for every vertex it walks every edge. Keep the two apart: in a sparse graph E is close to V and O(V + E) behaves like O(V), but a dense graph can have nearly V² edges.</p>
+</section>
+
+<section>
+<h2>3. Divide and conquer: write the recurrence</h2>
+<p>When an algorithm splits the problem and calls itself, loops are harder to see. Write down how the work at size n relates to the work on the smaller pieces instead.</p>
+<ul>
+<li><strong><a href="/merge-sort">Merge sort</a></strong> sorts two halves and then merges them with one pass over n items: T(n) = 2T(n/2) + n. Halving n until you reach single items takes log₂ n levels, and each level merges n items in total, so the work is about n log₂ n. For 200 numbers that bound is 1,529; the site's run made <strong>1,282</strong> comparisons, under the bound as it should be.</li>
+<li><strong>Binary search</strong> looks at one item and throws away half of what's left: T(n) = T(n/2) + 1, which gives O(log n). A sorted list of a million items needs about 20 looks.</li>
+<li><strong><a href="/quick-sort">Quick sort</a></strong> has the same recurrence as merge sort only when the pivot splits the section into two similar halves. When one side is always empty, the recurrence becomes T(n) = T(n − 1) + n, which adds up to O(n²).</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Best, average and worst are three different questions</h2>
+<p>“What's the big-O of quick sort?” has no single answer until you say which case. On 200 shuffled numbers the visualizer's quick sort takes <strong>2,033</strong> operations. On the same numbers already in order it takes <strong>19,900</strong>, because its last-item pivot is always the largest value and every split is lopsided. <a href="/race?size=200&input=sorted&seed=1ka&race=quick,merge,insertion">Race it on a sorted list</a>: <a href="/insertion-sort">insertion sort</a>, O(n²) on average, finishes first with 199.</p>
+<p>The same distinction explains why a hash table lookup is called O(1). It is the <strong>average</strong> case: with a hash function that spreads keys evenly, and a table that grows as it fills so that each bucket holds a handful of keys at most on average, a lookup checks a constant number of entries however many keys are stored. The <strong>worst</strong> case, every key landing in the same bucket, is a linear search, O(n). Growing the table now and then costs O(n) once, but spread over all the inserts that caused it, it adds only a constant per insert (that's what “amortised O(1)” means).</p>
+</section>
+
+<section>
+<h2>5. Check your answer: double the list</h2>
+<p>You can test a big-O claim without any maths. Run the algorithm on n items, then on 2n, and divide. If the work is O(n), it doubles. If it's O(n²), it goes up four times. If it's O(n log n), it goes up a little more than twice (about 2.3 times between 200 and 400). Here is every sorting algorithm on the site, on random lists (tap a 200-item count to replay that run):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Algorithm</th><th scope="col">Big-O (average)</th><th scope="col">100 items</th><th scope="col">200 items</th><th scope="col">400 items</th><th scope="col">200 → 400</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/selection-sort">Selection sort</a></th><td style="text-align:left">n²</td><td>5,041</td><td><a href="/selection-sort?size=200&input=random&seed=1ka">20,093</a></td><td>80,196</td><td>×3.99</td></tr>
+<tr><th scope="row"><a href="/bubble-sort">Bubble sort</a></th><td style="text-align:left">n²</td><td>7,463</td><td><a href="/bubble-sort?size=200&input=random&seed=1ka">29,863</a></td><td>119,595</td><td>×4.00</td></tr>
+<tr><th scope="row"><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></th><td style="text-align:left">n²</td><td>6,254</td><td><a href="/cocktail-shaker-sort?size=200&input=random&seed=1ka">24,848</a></td><td>99,263</td><td>×3.99</td></tr>
+<tr><th scope="row"><a href="/insertion-sort">Insertion sort</a></th><td style="text-align:left">n² (n when sorted)</td><td>5,250</td><td><a href="/insertion-sort?size=200&input=random&seed=1ka">20,390</a></td><td>80,329</td><td>×3.94</td></tr>
+<tr><th scope="row"><a href="/shell-sort">Shell sort</a></th><td style="text-align:left">unknown (n² worst)</td><td>1,345</td><td><a href="/shell-sort?size=200&input=random&seed=1ka">3,276</a></td><td>8,113</td><td>×2.48</td></tr>
+<tr><th scope="row"><a href="/quick-sort">Quick sort</a></th><td style="text-align:left">n log n (n² when sorted)</td><td>808</td><td><a href="/quick-sort?size=200&input=random&seed=1ka">2,033</a></td><td>4,808</td><td>×2.36</td></tr>
+<tr><th scope="row"><a href="/merge-sort">Merge sort</a></th><td style="text-align:left">n log n</td><td>1,220</td><td><a href="/merge-sort?size=200&input=random&seed=1ka">2,826</a></td><td>6,461</td><td>×2.29</td></tr>
+<tr><th scope="row"><a href="/heap-sort">Heap sort</a></th><td style="text-align:left">n log n</td><td>1,598</td><td><a href="/heap-sort?size=200&input=random&seed=1ka">3,813</a></td><td>8,840</td><td>×2.32</td></tr>
+<tr><th scope="row"><a href="/radix-sort">Radix sort</a></th><td style="text-align:left">d·n (d = digits)</td><td>300</td><td><a href="/radix-sort?size=200&input=random&seed=1ka">600</a></td><td>1,200</td><td>×2.00</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe the table sideways to see every column.</p>
+<p>The <a href="/data/big-o-by-counting/big-o-doubling.csv" download>CSV</a> has the same counts for random, sorted and reversed lists, each with a link that replays the 200-item run.</p>
+<p>Two rows to look at closely. Radix sort's work exactly doubles: it makes one placement per item per digit, and numbers up to 400 still have three digits. And quick sort on <em>sorted</em> input goes up ×4.01 from 200 to 400, the n² worst case showing up in the numbers. Insertion sort on sorted input goes up ×2.01: its best case is O(n).</p>
+<p>Doubling is a check, not a proof. Small inputs can hide the true growth behind constant costs, so compare sizes in the hundreds or more, and back the result with the counting from sections 2 and 3.</p>
+</section>
+
+<section>
+<h2>6. Graphs have two inputs: O(V + E)</h2>
+<p>Lists have one size, n. A graph has two: V, the number of nodes, and E, the number of edges. Plenty of graph algorithms are O(V + E), and the same counting explains why. Take <a href="/learn/topological-sort">topological sort</a> (Kahn's algorithm): each node comes off the ready list once, and when it does, the algorithm looks along each of its outgoing edges once. Nothing is looked at twice, so the work is V + E steps. Breadth-first and depth-first search count the same way: each node visited once, each edge followed once (twice when edges go both ways), so O(V + E).</p>
+<p>The trap is reading V + E as “about V”. E can be anything from about V, when each node has a couple of edges, up to V(V − 1)/2 when every node is joined to every other. Here is the site's own topological sort run on graphs with the same nodes and more and more edges:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Graph</th><th scope="col">10 nodes</th><th scope="col">20 nodes</th><th scope="col">40 nodes</th><th scope="col">80 nodes</th></tr></thead>
+<tbody>
+<tr><th scope="row">A chain: each node points to the next</th><td>9 edges<br><strong>19</strong> steps</td><td>19 edges<br><strong>39</strong> steps</td><td>39 edges<br><strong>79</strong> steps</td><td>79 edges<br><strong>159</strong> steps</td></tr>
+<tr><th scope="row">Up to three arrows out of each node</th><td>24 edges<br><strong>34</strong> steps</td><td>54 edges<br><strong>74</strong> steps</td><td>114 edges<br><strong>154</strong> steps</td><td>234 edges<br><strong>314</strong> steps</td></tr>
+<tr><th scope="row">Every arrow: each node to every later one</th><td>45 edges<br><strong>55</strong> steps</td><td>190 edges<br><strong>210</strong> steps</td><td>780 edges<br><strong>820</strong> steps</td><td>3,160 edges<br><strong>3,240</strong> steps</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe the table sideways to see every size.</p>
+<p>Double the nodes on the chain and the steps double (79 → 159): there, O(V + E) behaves like O(V). Double them when every arrow is drawn and the steps go up almost four times (820 → 3,240): there, it behaves like O(V²). The algorithm is the same; the input changed. That's why careful answers keep V and E apart instead of calling everything n, and why “O(V + E)” says more than “O(V²)”: it's only slow on graphs that really have that many edges.</p>
+<p>The counts are in a <a href="/data/big-o-by-counting/graph-steps.csv" download>CSV</a> too.</p>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>Operations are comparisons + swaps + writes, counted from the same code that animates the sorts on SortingAlgo, on lists made from seed 1ka. The full method and every count are on <a href="/data/how-much-work/">How much work does each sorting algorithm do?</a></li>
+<li>Quick sort uses the last item as its pivot (Lomuto partition). Bubble sort stops early after a pass with no swaps. Shell sort halves its gap each pass; no proven average-case bound covers that gap sequence.</li>
+<li>The graph counts in section 6 come from the topological sort that animates <a href="/learn/topological-sort">the topological sort page</a> (<code>src/modules/graphs/searches.ts</code>), run on directed graphs whose arrows all point from an earlier node to a later one, so none has a loop. Every run took exactly V + E steps; the build stops if one doesn't.</li>
+<li>Complexity bounds checked against Cormen, Leiserson, Rivest and Stein, <em>Introduction to Algorithms</em> (chapters on growth of functions, recurrences, hash tables and elementary graph algorithms) and Sedgewick and Wayne's summary of sorting performance (<a href="https://algs4.cs.princeton.edu/cheatsheet/">algs4.cs.princeton.edu/cheatsheet</a>).</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/big-o-by-counting/">https://sortingalgo.com/data/big-o-by-counting/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

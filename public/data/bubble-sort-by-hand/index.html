@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bubble sort by hand: why the inner loop stops at n − 1 − i · SortingAlgo</title>
+<meta name="description" content="A pencil-and-paper trace of bubble sort on 4 numbers, pass by pass, and what the n − 1 − i bound saves: 19,900 comparisons instead of 39,601 on 200 items." />
+<link rel="canonical" href="https://sortingalgo.com/data/bubble-sort-by-hand/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Bubble sort by hand: why the inner loop stops at n − 1 − i" />
+<meta property="og:description" content="A pencil-and-paper trace of bubble sort on 4 numbers, pass by pass, and what the n − 1 − i bound saves: 19,900 comparisons instead of 39,601 on 200 items." />
+<meta property="og:url" content="https://sortingalgo.com/data/bubble-sort-by-hand/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bubble sort by hand: why the inner loop stops at n − 1 − i","description":"A pencil-and-paper trace of bubble sort on 4 numbers, pass by pass, and what the n − 1 − i bound saves: 19,900 comparisons instead of 39,601 on 200 items.","datePublished":"2026-12-07","url":"https://sortingalgo.com/data/bubble-sort-by-hand/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Data · Bubble sort</p>
+<h1>Bubble sort by hand: why the inner loop stops at n − 1 − i</h1>
+<p class="dek">The inner loop's limit is where most people get stuck on bubble sort. The best fix is the slow one: sort 4 numbers on paper and watch the end of the list fill up. Here is that trace, step by step, from the same code the visualizer runs.</p>
+<p class="meta">Published 7 December 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">n − 1 − i</p>
+<p>After pass <strong>i</strong> (counting from 0), the last <strong>i + 1</strong> items are already in their final places. The inner loop compares <code>a[j]</code> with <code>a[j + 1]</code>, so it can stop once <code>j + 1</code> reaches the first settled slot: <strong>j &lt; n − 1 − i</strong>. The “− 1” is there because each step looks one place ahead; the “− i” skips the items earlier passes have already settled.</p>
+<p class="key-links"><a class="button" href="/bubble-sort?size=10&input=random&seed=1ka">Step through it on 10 numbers</a><a class="button ghost" href="/data/bubble-sort-by-hand/bubble-sort-comparisons.csv" download>Download the counts (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. The code, with nothing hidden</h2>
+<pre tabindex="0" aria-label="Bubble sort pseudocode"><code>for i from 0 to n − 2:
+  swapped = false
+  for j from 0 to n − 2 − i:
+    if a[j] &gt; a[j + 1]:
+      swap a[j] and a[j + 1]
+      swapped = true
+  if not swapped: stop</code></pre>
+<p>Each value of i is one pass. The inner loop's last step is j = n − 2 − i, which is the same as writing <code>j &lt; n − 1 − i</code>. The last line is the early exit: a pass where nothing moved means the list is already sorted.</p>
+<p>That's the version SortingAlgo animates. Read the inner loop as a job description: walk from the left, look at each pair of neighbours, and swap them if the bigger one is on the left. The biggest value you meet gets carried along with you, so by the end of the walk it has reached the last unsettled slot.</p>
+</section>
+
+<section>
+<h2>2. Sorting 5, 1, 4, 2 by hand</h2>
+<p>Here n = 4. Each row is one comparison. The two numbers being compared are <span class="cmp">outlined</span>; numbers that have reached their final place are <span class="settled">shaded</span>. Copy the first two columns onto paper and write the list after each step yourself before you look.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="trace">
+<thead><tr><th scope="col">Pass</th><th scope="col">Step</th><th scope="col">List afterwards</th><th scope="col">Compare, swap?</th></tr></thead>
+<tbody>
+<tr class="pass-start"><th scope="row">i = 0</th><td>j = 0</td><td class="trace-list"><span class="cmp">1</span> <span class="cmp">5</span> <span>4</span> <span>2</span></td><td>5 &gt; 1? Yes, swap</td></tr>
+<tr><th scope="row"></th><td>j = 1</td><td class="trace-list"><span>1</span> <span class="cmp">4</span> <span class="cmp">5</span> <span>2</span></td><td>5 &gt; 4? Yes, swap</td></tr>
+<tr><th scope="row"></th><td>j = 2</td><td class="trace-list"><span>1</span> <span>4</span> <span class="cmp">2</span> <span class="cmp">5</span></td><td>5 &gt; 2? Yes, swap</td></tr>
+<tr class="pass-start"><th scope="row">i = 1</th><td>j = 0</td><td class="trace-list"><span class="cmp">1</span> <span class="cmp">4</span> <span>2</span> <span class="settled">5</span></td><td>1 &gt; 4? No</td></tr>
+<tr><th scope="row"></th><td>j = 1</td><td class="trace-list"><span>1</span> <span class="cmp">2</span> <span class="cmp">4</span> <span class="settled">5</span></td><td>4 &gt; 2? Yes, swap</td></tr>
+<tr class="pass-start"><th scope="row">i = 2</th><td>j = 0</td><td class="trace-list"><span class="cmp">1</span> <span class="cmp">2</span> <span class="settled">4</span> <span class="settled">5</span></td><td>1 &gt; 2? No</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe sideways to see each comparison.</p>
+<p>Count the rows in each pass: 3, then 2, then 1. That's n − 1 − i for i = 0, 1, 2: three comparisons when nothing is settled, two once the 5 is in place, one once the 4 is too. Pass i = 2 makes no swaps, so the early-exit check stops the sort there. In total: <strong>6 comparisons</strong>. If the inner loop always ran to n − 1, the same 3 passes would have made 9, and the extra ones would only have re-checked numbers that can't move any more.</p>
+</section>
+
+<section>
+<h2>3. Why the end of the list is safe to skip</h2>
+<p>Take pass i = 0. Wherever the largest number starts, the walk reaches it, and from then on every comparison finds it on the left of something smaller, so it gets swapped one place right, again and again, until it lands in the last slot. Nothing can push it back out, because nothing is bigger. Pass i = 1 does the same for the second-largest, which stops just before the largest. After pass i, the last i + 1 slots hold the i + 1 largest values in order, so the next pass only needs to walk up to the slot before them.</p>
+<p>This is the block of “Final position” colour you see growing from the right in the visualizer. It's also why exam questions like “show the list after each pass of a bubble sort” always have the right-hand end filling up first.</p>
+</section>
+
+<section>
+<h2>4. The off-by-one traps</h2>
+<ul>
+<li><strong>Writing <code>j &lt; n − i</code>.</strong> On the first pass j reaches n − 1, so the code compares <code>a[n − 1]</code> with <code>a[n]</code>, a slot that doesn't exist. Python raises an IndexError and Java an ArrayIndexOutOfBoundsException; JavaScript quietly compares with <code>undefined</code>, gets false, and hides the bug.</li>
+<li><strong>Writing <code>j &lt; n − 1</code> and leaving out the − i.</strong> The sort still works. It just re-checks the settled end of the list on every pass.</li>
+<li><strong>Counting passes from 1.</strong> If your outer loop runs i = 1 … n − 1, the bound becomes <code>j &lt; n − i</code> (with j from 0). Both are right; what matters is that the number of comparisons in pass k is n − k when passes are counted from 1.</li>
+</ul>
+</section>
+
+<section>
+<h2>5. What the − i saves</h2>
+<p>Without it, every one of the n − 1 passes makes n − 1 comparisons: (n − 1)² in all. With it, the passes make n − 1, n − 2, … , 1 comparisons, which add up to n(n − 1)/2, almost exactly half. The early-exit check saves more on lists that are nearly sorted, and on a list that's already sorted it stops after a single pass of n − 1 comparisons.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Items (n)</th><th scope="col">Inner loop to n − 1</th><th scope="col">Inner loop to n − 1 − i</th><th scope="col">SortingAlgo's bubble sort, shuffled list</th></tr></thead>
+<tbody>
+<tr><th scope="row">10</th><td>81</td><td>45</td><td><a href="/bubble-sort?size=10&input=random&seed=1ka">45</a></td></tr>
+<tr><th scope="row">20</th><td>361</td><td>190</td><td><a href="/bubble-sort?size=20&input=random&seed=1ka">190</a></td></tr>
+<tr><th scope="row">100</th><td>9,801</td><td>4,950</td><td><a href="/bubble-sort?size=100&input=random&seed=1ka">4,884</a></td></tr>
+<tr><th scope="row">200</th><td>39,601</td><td>19,900</td><td><a href="/bubble-sort?size=200&input=random&seed=1ka">19,764</a></td></tr>
+<tr><th scope="row">400</th><td>159,201</td><td>79,800</td><td><a href="/bubble-sort?size=400&input=random&seed=1ka">79,629</a></td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Comparisons. The first two columns run every pass to the end; tap a count in the last column to replay that run.</p>
+<p>Halving the work is worth having, but it doesn't change how bubble sort grows: double n and both counts still roughly quadruple, which is what O(n²) means. <a href="/data/big-o-by-counting/">Working out big-O by counting</a> shows how to see that from the loops.</p>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>The trace and the last column come from the bubble sort generator that animates the visualizer (<code>src/modules/sorting/bubbleSort.ts</code>): it compares neighbours with j &lt; n − 1 − i and stops after a pass with no swaps.</li>
+<li>The shuffled lists come from the visualizer's own generator with seed 1ka, the same lists as the site's other data pages, so each replay link reproduces the exact run.</li>
+<li>The first two columns are formulas, not runs: (n − 1)² and n(n − 1)/2 comparisons, both without the early exit.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/bubble-sort-by-hand/">https://sortingalgo.com/data/bubble-sort-by-hand/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

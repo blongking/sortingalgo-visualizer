@@ -1,0 +1,10 @@
+algorithm,stable_on_site,two_pass_correct_of_500,equal_priority_pairs_out_of_order,equal_priority_pairs,one_pass_combined_key_correct_of_500,records_per_list,priority_levels
+selection,no,0,4374,18000,500,40,4
+insertion,yes,500,0,18000,500,40,4
+bubble,yes,500,0,18000,500,40,4
+cocktail,yes,500,0,18000,500,40,4
+shell,no,0,8124,18000,500,40,4
+quick,no,0,6073,18000,500,40,4
+merge,yes,500,0,18000,500,40,4
+heap,no,0,10503,18000,500,40,4
+radix,yes,500,0,18000,500,40,4

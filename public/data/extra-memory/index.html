@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Space complexity, measured: how much extra memory each sorting algorithm uses · SortingAlgo</title>
+<meta name="description" content="Space complexity is the extra memory an algorithm needs beyond its input. Measured on nine sorts: six use none, merge sort copies the list, and quick sort's stack is 14 deep on a random list of 200 but 199 on a sorted one." />
+<link rel="canonical" href="https://sortingalgo.com/data/extra-memory/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="Space complexity, measured: how much extra memory each sorting algorithm uses" />
+<meta property="og:description" content="Space complexity is the extra memory an algorithm needs beyond its input. Measured on nine sorts: six use none, merge sort copies the list, and quick sort's stack is 14 deep on a random list of 200 but 199 on a sorted one." />
+<meta property="og:url" content="https://sortingalgo.com/data/extra-memory/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Space complexity, measured: how much extra memory each sort uses","description":"Space complexity is the extra memory an algorithm needs beyond its input. Measured on nine sorts: six use none, merge sort copies the list, and quick sort's stack is 14 deep on a random list of 200 but 199 on a sorted one.","datePublished":"2026-12-14","url":"https://sortingalgo.com/data/extra-memory/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Explainer · Space complexity</p>
+<h1>Space complexity, measured: how much extra memory each sort uses</h1>
+<p class="dek">Time complexity counts steps. Space complexity counts the memory an algorithm needs on top of the list it was handed. Here is the rule, and what it comes to for nine sorting algorithms, counted from the runs the visualizer plays.</p>
+<p class="meta">Published 14 December 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">14 vs 199</p>
+<p>The same quick sort, on 200 numbers: <strong>14</strong> partitions open at once on a random list, <strong>199</strong> on a list that's already sorted. Its memory use depends on the input, not just on n.</p>
+<p class="key-links"><a class="button" href="/quick-sort?size=200&input=sorted&seed=1ka">Watch quick sort on a sorted list</a><a class="button ghost" href="/data/extra-memory/extra-memory.csv" download>Download the data (CSV)</a></p>
+</aside>
+
+<section>
+<h2>1. The rule: count the extra, not the input</h2>
+<p>Space complexity measures the memory an algorithm uses <strong>beyond the input it was given</strong> (often called auxiliary space). A list of a million numbers takes a million slots whatever you do with it; the question is what else you allocate. Three things to look for:</p>
+<ul>
+<li><strong>A few variables</strong> (loop counters, a "smallest so far"): constant, O(1), however long the list is.</li>
+<li><strong>A new list or copy</strong> the size of the input: O(n).</li>
+<li><strong>Recursion.</strong> Every call that is still waiting for an inner call to finish is kept in memory, so the number of calls open at once counts, even though no list is created.</li>
+</ul>
+<p>A quick test: if you doubled the input, would the extra memory double? If not, it's O(1) or grows more slowly than n.</p>
+</section>
+
+<section>
+<h2>2. What each of the nine sorts needs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Sort</th><th scope="col">Extra memory (200 items)</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/selection-sort">Selection sort</a></th><td style="text-align:left">0</td><td style="text-align:left">Swaps and compares inside the array. Only a few counters (i, j, the smallest so far).</td></tr>
+<tr><th scope="row"><a href="/insertion-sort">Insertion sort</a></th><td style="text-align:left">0</td><td style="text-align:left">Slides each value left inside the array.</td></tr>
+<tr><th scope="row"><a href="/bubble-sort">Bubble sort</a></th><td style="text-align:left">0</td><td style="text-align:left">Swaps neighbours inside the array.</td></tr>
+<tr><th scope="row"><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></th><td style="text-align:left">0</td><td style="text-align:left">Swaps neighbours inside the array, in both directions.</td></tr>
+<tr><th scope="row"><a href="/shell-sort">Shell sort</a></th><td style="text-align:left">0</td><td style="text-align:left">Insertion sort on values a gap apart, inside the array.</td></tr>
+<tr><th scope="row"><a href="/heap-sort">Heap sort</a></th><td style="text-align:left">0</td><td style="text-align:left">The heap is the array itself: sift-down swaps inside it.</td></tr>
+<tr><th scope="row"><a href="/quick-sort">Quick sort</a></th><td style="text-align:left">14 levels (random) to 199 (sorted)</td><td style="text-align:left">Each open partition range is one stack frame. The depth depends on the input; see the next table.</td></tr>
+<tr><th scope="row"><a href="/merge-sort">Merge sort</a></th><td style="text-align:left">200 values</td><td style="text-align:left">The widest merge copies the whole list out and writes it back. The recursion adds about log₂ n frames.</td></tr>
+<tr><th scope="row"><a href="/radix-sort">Radix sort</a></th><td style="text-align:left">0 here; n + 10 in a textbook version</td><td style="text-align:left">SortingAlgo's animation moves each value into place by shifting. The usual version copies the list into an output array and keeps ten counters.</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Swipe sideways to read the reasons.</p>
+<p>Six of the nine need nothing but a few counters. The two that don't are the ones that split the list up: merge sort copies it, and quick sort remembers where it left off in each half.</p>
+</section>
+
+<section>
+<h2>3. Quick sort: the stack depends on the input</h2>
+<p>Quick sort picks a pivot, partitions the range, then sorts the left part and the right part. While it works on the left part, the right part has to wait, so each open partition is one stack frame. This quick sort takes the <strong>last</strong> value as its pivot. On a random list the pivot lands near the middle, each part is about half the size, and the nesting stays small. On a sorted list the last value is the biggest, so every partition peels off one value and leaves everything else in a single part: the nesting grows by one per value.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead><tr><th scope="col">Input</th><th scope="col">n = 10</th><th scope="col">n = 20</th><th scope="col">n = 40</th><th scope="col">n = 100</th><th scope="col">n = 200</th><th scope="col">n = 400</th></tr></thead>
+<tbody>
+<tr><th scope="row">Random</th><td>4</td><td>9</td><td>11</td><td>10</td><td><a href="/quick-sort?size=200&input=random&seed=1ka">14</a></td><td>16</td></tr>
+<tr><th scope="row">Already sorted</th><td>9</td><td>19</td><td>39</td><td>99</td><td><a href="/quick-sort?size=200&input=sorted&seed=1ka">199</a></td><td>399</td></tr>
+<tr><th scope="row">Reversed</th><td>9</td><td>19</td><td>39</td><td>99</td><td><a href="/quick-sort?size=200&input=reversed&seed=1ka">199</a></td><td>399</td></tr>
+<tr><th scope="row">Few unique values</th><td>5</td><td>7</td><td>14</td><td>27</td><td><a href="/quick-sort?size=200&input=fewUnique&seed=1ka">48</a></td><td>86</td></tr>
+</tbody></table></div>
+<p class="scroll-hint">Most partitions open at once (stack frames). Tap the 200-item counts to replay that run.</p>
+<p>That's why the table on the quick sort page says O(log n) to O(n): the first for a pivot that splits well, the second for the worst case. Choosing the pivot differently (the visualizer's pivot setting has a middle, median and random rule) keeps the sorted case shallow. Sorting the smaller part first and looping on the larger one would cap it at log₂ n whatever the input; that isn't what this animation does.</p>
+</section>
+
+<section>
+<h2>4. Merge sort: the copy is the cost</h2>
+<p>Merge sort's last merge combines two sorted halves into one sorted list, and this version does it by copying both halves out, then writing the merged values back. At the top level that copy holds the whole list: 200 values for 200, and it is the same for every input order because merge sort splits the same way every time. The calls waiting on one another add about log₂ n frames, which is small next to the copy. So merge sort is O(n) extra memory, the price of its steady O(n log n) time.</p>
+</section>
+
+<section>
+<h2>5. In place, and what it costs</h2>
+<p>Selection, insertion, bubble, cocktail, shell and heap sort never leave the array: they compare and swap values where they sit. That's what "in place" means. Radix sort is the awkward one. The animation here keeps values in the array and shifts the ones in between, which uses no extra memory but does extra moving. The standard version avoids the shifting by copying the list into an output array on each pass and keeping ten counters, one for each digit, so it needs n + 10 extra slots: memory traded for speed.</p>
+</section>
+
+<section class="method">
+<h2>How we counted</h2>
+<ul>
+<li>The nesting depth and the merge copy are read from the step streams of the same generators that animate the visualizer (<code>src/modules/sorting/quickSort.ts</code> and <code>mergeSort.ts</code>). Quick sort's depth is the largest number of partition ranges, each inside the one before, open at once. Merge sort's copy is the largest range merged at one time.</li>
+<li>For the other sorts the build script runs each generator and checks that it sorts the list using only compare, swap and shift steps on the array itself; the constant counters aren't counted, as usual in space complexity.</li>
+<li>Lists come from the visualizer's own generator with seed 1ka, so every replay link reproduces the exact run. The CSV has sizes 10 to 400 and four input orders.</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/extra-memory/">https://sortingalgo.com/data/extra-memory/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

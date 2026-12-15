@@ -1,0 +1,12 @@
+# Models tested (OpenRouter IDs), picked 24 Nov 2026 from each lab's current line-up.
+anthropic/claude-opus-5.5
+anthropic/claude-sonnet-5.5
+anthropic/claude-haiku-5.5
+openai/gpt-6.2-sol
+openai/gpt-6-luna
+google/gemini-4-carbon
+google/gemini-4-hydrogen
+x-ai/grok-4.7
+deepseek/deepseek-v4.1-flash
+mistralai/mistral-large-4-0
+qwen/qwen4-max

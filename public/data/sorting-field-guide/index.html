@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The sorting algorithm field guide: nine sorts on one page · SortingAlgo</title>
+<meta name="description" content="Every sorting algorithm on SortingAlgo on one printable page: best, average and worst case, memory, stability, measured operation counts and which exam boards name it. Insertion sort's work swings 200× with the starting order; merge sort's only 1.2×." />
+<link rel="canonical" href="https://sortingalgo.com/data/sorting-field-guide/" />
+<meta name="theme-color" content="#0b0f0d" />
+<meta name="color-scheme" content="dark light" />
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#f2f5f9";}}catch{}</script>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="SortingAlgo" />
+<meta property="og:title" content="The sorting algorithm field guide: nine sorts on one page" />
+<meta property="og:description" content="Every sorting algorithm on SortingAlgo on one printable page: best, average and worst case, memory, stability, measured operation counts and which exam boards name it. Insertion sort's work swings 200× with the starting order; merge sort's only 1.2×." />
+<meta property="og:url" content="https://sortingalgo.com/data/sorting-field-guide/" />
+<meta property="og:image" content="https://sortingalgo.com/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/data/data.css" />
+<style>
+.fg-poster-wrap .fg-poster { width: min(1120px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+.fg-poster { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 20px 0; }
+.fg-card { background: var(--surface); border: 1px solid var(--edge); border-radius: 16px; padding: 14px 16px; font-size: 0.8125rem; line-height: 1.45; }
+.fg-card h3 { font-size: 1rem; margin: 0 0 6px; }
+.fg-card h3 a { color: var(--foreground); }
+.fg-card p { margin: 0 0 8px; }
+.fg-what { color: var(--muted); }
+.fg-note { font-size: 0.75rem; color: var(--muted); font-style: italic; }
+.fg-facts, .fg-ops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; margin: 0 0 8px; }
+.fg-facts div, .fg-ops div { min-width: 0; }
+.fg-facts dt, .fg-ops dt { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.fg-facts dd, .fg-ops dd { margin: 0; font-family: var(--mono); font-size: 0.75rem; overflow-wrap: anywhere; }
+.fg-ops dd a { color: var(--foreground); }
+.fg-ops-title { font-weight: 600; margin-bottom: 2px !important; }
+.fg-exam { font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--edge); padding-top: 6px; }
+.fg-dots svg { width: 100%; height: auto; }
+.d-label { fill: var(--foreground); font: 600 13px var(--sans); }
+.d-tick { fill: var(--muted); font: 12px var(--mono); }
+.d-grid { stroke: var(--edge); }
+.d-range { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.d-random { fill: var(--primary); }
+.d-near { fill: var(--secondary); }
+.d-rev { fill: var(--foreground); }
+.d-sorted { fill: none; stroke: var(--primary); stroke-width: 2; }
+.d-few { fill: none; stroke: var(--secondary); stroke-width: 2; }
+.fg-print-foot { display: none; }
+.fg-print { display: inline-flex; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.9375rem; border: 0; }
+@media (max-width: 480px) { .fg-poster-wrap .fg-poster { width: calc(100vw - 32px); } }
+@media print {
+  @page { size: A3 landscape; margin: 10mm; }
+  :root, :root[data-theme="light"] { --background: #fff; --foreground: #0a1830; --surface: #fff; --edge: #b9c4d4; --accent: #e4eaf3; --primary: #0f7a6a; --secondary: #c2410c; --line: #8494ad; --dim: #b9c4d4; --muted: #3e5272; }
+  :root { color-scheme: light !important; }
+  html, body { background: #fff !important; width: auto !important; }
+  .fg-poster-wrap { overflow: visible; }
+  .fg-card { padding: 2.5mm 4mm; font-size: 8pt; line-height: 1.3; }
+  .fg-card h3 { margin-bottom: 1mm; }
+  .fg-card p { margin-bottom: 1.5mm; }
+  .fg-print-foot { display: block !important; margin-top: 4mm; font-size: 9pt; color: #3e5272; }
+  .top, .foot, .key, .cite, article > section:not(.fg-poster-wrap), .dek, .kicker { display: none !important; }
+  main { max-width: none; padding: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2mm; }
+  .meta { margin: 0 0 4mm; }
+  .fg-poster-wrap .fg-poster { width: auto; left: 0; transform: none; }
+  .fg-poster { grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0; }
+  .fg-card { break-inside: avoid; }
+  .fg-poster-wrap h2, .fg-poster-wrap > p { display: none; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The sorting algorithm field guide: nine sorts on one page","description":"Every sorting algorithm on SortingAlgo on one printable page: best, average and worst case, memory, stability, measured operation counts and which exam boards name it. Insertion sort's work swings 200× with the starting order; merge sort's only 1.2×.","datePublished":"2026-11-24","url":"https://sortingalgo.com/data/sorting-field-guide/","publisher":{"@type":"Organization","name":"SortingAlgo","url":"https://sortingalgo.com"}}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">SortingAlgo</a><a class="top-link" href="/">Open the visualizer</a></header>
+<main>
+<article>
+<p class="kicker">Data · Field guide</p>
+<h1>The sorting algorithm field guide: nine sorts on one page</h1>
+<p class="dek">One card per algorithm: how it works in a sentence, its complexity, its memory, whether it is stable, how much work it actually did on the same 200 numbers, and which GCSE and A-level specifications name it.</p>
+<p class="meta">Published 24 November 2026 · SortingAlgo data</p>
+
+<aside class="key">
+<p class="key-number">200×</p>
+<p>On the same 200 numbers, <strong>insertion sort</strong> did 39,800 operations when they started reversed and 199 when they were already in order: a 200-fold swing. <strong>Merge sort</strong>'s work moved by only 1.2× across the same five starting orders.</p>
+<p class="key-links"><button class="button fg-print" type="button" onclick="print()">Print the poster (A3)</button><a class="button ghost" href="/data/sorting-field-guide/sorting-field-guide.csv" download>Download the data (CSV)</a></p>
+</aside>
+
+<section class="fg-poster-wrap">
+<h2>The guide</h2>
+<p>Tap a name to watch it run, or a number to replay that exact run in the visualizer.</p>
+<div class="fg-poster">
+<article class="fg-card" id="selection-sort">
+<h3><a href="/selection-sort">Selection sort</a></h3>
+<p class="fg-what">Scans the unsorted part for its minimum and drops it at the front. At most n − 1 swaps, but always about n²/2 comparisons, even on sorted input.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n²)</dd></div>
+<div><dt>Average</dt><dd>O(n²)</dd></div>
+<div><dt>Worst</dt><dd>O(n²)</dd></div>
+<div><dt>Extra memory</dt><dd>O(1)</dd></div>
+<div><dt>Stable</dt><dd>No</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/selection-sort?size=200&input=random&seed=1ka">20,093</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/selection-sort?size=200&input=sorted&seed=1ka">19,900</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/selection-sort?size=200&input=reversed&seed=1ka">20,000</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> Moving a value costs far more than looking at it: never more than n − 1 swaps.</p>
+<p class="fg-exam">Not named in the GCSE or A-level specifications we checked</p>
+</article>
+<article class="fg-card" id="insertion-sort">
+<h3><a href="/insertion-sort">Insertion sort</a></h3>
+<p class="fg-what">Grows a sorted prefix by sliding each new value left until it fits. Linear on sorted input, quadratic on reversed input.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n)</dd></div>
+<div><dt>Average</dt><dd>O(n²)</dd></div>
+<div><dt>Worst</dt><dd>O(n²)</dd></div>
+<div><dt>Extra memory</dt><dd>O(1)</dd></div>
+<div><dt>Stable</dt><dd>Yes</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/insertion-sort?size=200&input=random&seed=1ka">20,390</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/insertion-sort?size=200&input=sorted&seed=1ka">199</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/insertion-sort?size=200&input=reversed&seed=1ka">39,800</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> The list is small or already nearly in order.</p>
+<p class="fg-exam">GCSE: OCR · A level: OCR, WJEC Eduqas</p>
+</article>
+<article class="fg-card" id="bubble-sort">
+<h3><a href="/bubble-sort">Bubble sort</a></h3>
+<p class="fg-what">Compares neighbours and swaps any pair that is out of order, pass after pass. Stops early once a pass makes no swaps.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n)</dd></div>
+<div><dt>Average</dt><dd>O(n²)</dd></div>
+<div><dt>Worst</dt><dd>O(n²)</dd></div>
+<div><dt>Extra memory</dt><dd>O(1)</dd></div>
+<div><dt>Stable</dt><dd>Yes</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/bubble-sort?size=200&input=random&seed=1ka">29,863</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/bubble-sort?size=200&input=sorted&seed=1ka">199</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/bubble-sort?size=200&input=reversed&seed=1ka">39,800</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> Teaching what “one pass” means. Rarely the right choice in real code.</p>
+<p class="fg-exam">GCSE: AQA, OCR, Pearson Edexcel, WJEC Eduqas · A level: AQA, OCR, WJEC Eduqas</p>
+</article>
+<article class="fg-card" id="cocktail-shaker-sort">
+<h3><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></h3>
+<p class="fg-what">Bubble Sort in both directions: a left-to-right pass pushes the maximum right, then a right-to-left pass pulls the minimum left.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n)</dd></div>
+<div><dt>Average</dt><dd>O(n²)</dd></div>
+<div><dt>Worst</dt><dd>O(n²)</dd></div>
+<div><dt>Extra memory</dt><dd>O(1)</dd></div>
+<div><dt>Stable</dt><dd>Yes</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/cocktail-shaker-sort?size=200&input=random&seed=1ka">24,848</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/cocktail-shaker-sort?size=200&input=sorted&seed=1ka">199</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/cocktail-shaker-sort?size=200&input=reversed&seed=1ka">39,800</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> Showing how a two-way pass fixes bubble sort's slow small values.</p>
+<p class="fg-exam">Not named in the GCSE or A-level specifications we checked</p>
+</article>
+<article class="fg-card" id="shell-sort">
+<h3><a href="/shell-sort">Shell sort</a></h3>
+<p class="fg-what">Insertion Sort on values a gap apart, with the gap halved each round down to 1, so values cross long distances early.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n log n)</dd></div>
+<div><dt>Average</dt><dd>unknown</dd></div>
+<div><dt>Worst</dt><dd>O(n²)</dd></div>
+<div><dt>Extra memory</dt><dd>O(1)</dd></div>
+<div><dt>Stable</dt><dd>No</dd></div>
+</dl>
+<p class="fg-note">No one has proved an average-case formula for any practical gap sequence.</p>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/shell-sort?size=200&input=random&seed=1ka">3,276</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/shell-sort?size=200&input=sorted&seed=1ka">1,203</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/shell-sort?size=200&input=reversed&seed=1ka">2,248</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> You want something faster than insertion sort with no extra memory and short code.</p>
+<p class="fg-exam">Not named in the GCSE or A-level specifications we checked</p>
+</article>
+<article class="fg-card" id="quick-sort">
+<h3><a href="/quick-sort">Quick sort</a></h3>
+<p class="fg-what">Picks a pivot, moves smaller values before it and larger ones after, then sorts each side the same way. O(n log n) on average, O(n²) at worst.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n log n)</dd></div>
+<div><dt>Average</dt><dd>O(n log n)</dd></div>
+<div><dt>Worst</dt><dd>O(n²)</dd></div>
+<div><dt>Extra memory</dt><dd>O(log n)–O(n)</dd></div>
+<div><dt>Stable</dt><dd>No</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/quick-sort?size=200&input=random&seed=1ka">2,033</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/quick-sort?size=200&input=sorted&seed=1ka">19,900</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/quick-sort?size=200&input=reversed&seed=1ka">20,000</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> Shuffled data and speed on average. Real libraries pick a random or median pivot.</p>
+<p class="fg-exam">A level: OCR, WJEC Eduqas</p>
+</article>
+<article class="fg-card" id="merge-sort">
+<h3><a href="/merge-sort">Merge sort</a></h3>
+<p class="fg-what">Splits the array in half until each piece holds one value, then merges sorted pieces back together. O(n log n) on every input.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n log n)</dd></div>
+<div><dt>Average</dt><dd>O(n log n)</dd></div>
+<div><dt>Worst</dt><dd>O(n log n)</dd></div>
+<div><dt>Extra memory</dt><dd>O(n)</dd></div>
+<div><dt>Stable</dt><dd>Yes</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/merge-sort?size=200&input=random&seed=1ka">2,826</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/merge-sort?size=200&input=sorted&seed=1ka">2,276</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/merge-sort?size=200&input=reversed&seed=1ka">2,356</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> You need the same O(n log n) on every input, and a stable result. Costs n extra slots.</p>
+<p class="fg-exam">GCSE: AQA, OCR, Pearson Edexcel, WJEC Eduqas · A level: AQA, OCR</p>
+</article>
+<article class="fg-card" id="heap-sort">
+<h3><a href="/heap-sort">Heap sort</a></h3>
+<p class="fg-what">Heapifies the array so the maximum sits at index 0, swaps it behind the heap, sifts the new top down, and repeats. O(n log n), in place.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(n log n)</dd></div>
+<div><dt>Average</dt><dd>O(n log n)</dd></div>
+<div><dt>Worst</dt><dd>O(n log n)</dd></div>
+<div><dt>Extra memory</dt><dd>O(1)</dd></div>
+<div><dt>Stable</dt><dd>No</dd></div>
+</dl>
+<p class="fg-note">The best case assumes the values are all different; with many equal values it can finish in about n steps.</p>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/heap-sort?size=200&input=random&seed=1ka">3,813</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/heap-sort?size=200&input=sorted&seed=1ka">4,075</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/heap-sort?size=200&input=reversed&seed=1ka">3,481</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> You need O(n log n) on every input and no extra memory, and stability doesn't matter.</p>
+<p class="fg-exam">Not named in the GCSE or A-level specifications we checked</p>
+</article>
+<article class="fg-card" id="radix-sort">
+<h3><a href="/radix-sort">Radix sort</a></h3>
+<p class="fg-what">Sorts integers one digit at a time, least significant digit first, without ever comparing two values with each other.</p>
+<dl class="fg-facts">
+<div><dt>Best</dt><dd>O(d·(n+b))</dd></div>
+<div><dt>Average</dt><dd>O(d·(n+b))</dd></div>
+<div><dt>Worst</dt><dd>O(d·(n+b))</dd></div>
+<div><dt>Extra memory</dt><dd>O(n + b)</dd></div>
+<div><dt>Stable</dt><dd>Yes</dd></div>
+</dl>
+<p class="fg-ops-title">Operations on 200 numbers</p>
+<dl class="fg-ops">
+<div><dt>Random</dt><dd><a href="/radix-sort?size=200&input=random&seed=1ka">600</a></dd></div>
+<div><dt>Already sorted</dt><dd><a href="/radix-sort?size=200&input=sorted&seed=1ka">600</a></dd></div>
+<div><dt>Reversed</dt><dd><a href="/radix-sort?size=200&input=reversed&seed=1ka">600</a></dd></div>
+</dl>
+<p class="fg-use"><strong>Use it when:</strong> The keys are integers or fixed-length strings that split into digits.</p>
+<p class="fg-exam">Not named in the GCSE or A-level specifications we checked</p>
+</article>
+</div>
+<p class="fg-print-foot">Free and interactive at sortingalgo.com/data/sorting-field-guide · Operations counted on 200 numbers, seed 1ka · Published 24 November 2026</p>
+</section>
+
+<section>
+<h2>How to read a card</h2>
+<ul>
+<li><strong>Best, average, worst</strong>: how the work grows with the number of items, n, in Big-O notation. O(n²) means doubling the list roughly quadruples the work; O(n log n) means doubling it slightly more than doubles the work.</li>
+<li><strong>Extra memory</strong>: space the sort needs beyond the list itself. O(1) means a fixed handful of variables, however long the list.</li>
+<li><strong>Stable</strong>: equal values stay in the order they started in. It matters when you sort by one thing after another, such as by surname and then by class.</li>
+<li><strong>Operations</strong>: comparisons + swaps + writes, counted by the same code that animates the sort, on 200 numbers made from one fixed seed. Not timings.</li>
+</ul>
+</section>
+
+<section>
+<h2>Same numbers, very different work</h2>
+<p>The starting order changes some sorts enormously and others hardly at all. From steadiest to most sensitive: selection sort (1.0×), merge sort (1.2×), heap sort (1.3×), radix sort (1.5×), shell sort (2.7×), quick sort (9.8×), insertion sort (200×), bubble sort (200×), cocktail shaker sort (200×).</p>
+<figure class="chart fg-dots">
+  <figcaption>Total operations to sort 200 numbers, by starting order (log scale)</figcaption>
+  <svg viewBox="0 0 720 386" role="img" aria-label="Dot plot of total operations per sorting algorithm for five starting orders. The full numbers are in the table on the How much work page and in the CSV.">
+<g transform="translate(8,14)"><circle cx="6" cy="6" r="6" class="d-random"/><text x="18" y="11" class="d-tick">Random</text></g><g transform="translate(150,14)"><rect x="1" y="1" width="10" height="10" class="d-near"/><text x="18" y="11" class="d-tick">Nearly sorted</text></g><g transform="translate(292,14)"><path d="M6 13 L-1 1 L13 1 Z" class="d-rev"/><text x="18" y="11" class="d-tick">Reversed</text></g><g transform="translate(434,14)"><path d="M6 -1 L-1 11 L13 11 Z" class="d-sorted"/><text x="18" y="11" class="d-tick">Already sorted</text></g><g transform="translate(576,14)"><path d="M6 -1 L13 6 L6 13 L-1 6 Z" class="d-few"/><text x="18" y="11" class="d-tick">Few unique values</text></g>
+<line x1="168" x2="168" y1="38" y2="356" class="d-grid"/><text x="168" y="374" text-anchor="middle" class="d-tick">100</text>
+<line x1="344" x2="344" y1="38" y2="356" class="d-grid"/><text x="344" y="374" text-anchor="middle" class="d-tick">1,000</text>
+<line x1="520" x2="520" y1="38" y2="356" class="d-grid"/><text x="520" y="374" text-anchor="middle" class="d-tick">10,000</text>
+<line x1="696" x2="696" y1="38" y2="356" class="d-grid"/><text x="696" y="374" text-anchor="middle" class="d-tick">100,000</text>
+<g><text x="156" y="66" text-anchor="end" class="d-label">Selection sort</text>
+<line x1="572.6" x2="573.3" y1="61" y2="61" class="d-range"/>
+<circle cx="573.3" cy="61" r="6" class="d-random"/><rect x="567.7" y="56" width="10" height="10" class="d-near"/><path d="M573 68 L566 56 L580 56 Z" class="d-rev"/><path d="M572.6 54 L565.6 66 L579.6 66 Z" class="d-sorted"/><path d="M573.2 54 L580.2 61 L573.2 68 L566.2 61 Z" class="d-few"/></g>
+<g><text x="156" y="100" text-anchor="end" class="d-label">Insertion sort</text>
+<line x1="220.6" x2="625.6" y1="95" y2="95" class="d-range"/>
+<circle cx="574.5" cy="95" r="6" class="d-random"/><rect x="228.3" y="90" width="10" height="10" class="d-near"/><path d="M625.6 102 L618.6 90 L632.6 90 Z" class="d-rev"/><path d="M220.6 88 L213.6 100 L227.6 100 Z" class="d-sorted"/><path d="M560.7 88 L567.7 95 L560.7 102 L553.7 95 Z" class="d-few"/></g>
+<g><text x="156" y="134" text-anchor="end" class="d-label">Bubble sort</text>
+<line x1="220.6" x2="625.6" y1="129" y2="129" class="d-range"/>
+<circle cx="603.6" cy="129" r="6" class="d-random"/><rect x="301.5" y="124" width="10" height="10" class="d-near"/><path d="M625.6 136 L618.6 124 L632.6 124 Z" class="d-rev"/><path d="M220.6 122 L213.6 134 L227.6 134 Z" class="d-sorted"/><path d="M596.7 122 L603.7 129 L596.7 136 L589.7 129 Z" class="d-few"/></g>
+<g><text x="156" y="168" text-anchor="end" class="d-label">Cocktail shaker sort</text>
+<line x1="220.6" x2="625.6" y1="163" y2="163" class="d-range"/>
+<circle cx="589.6" cy="163" r="6" class="d-random"/><rect x="301.5" y="158" width="10" height="10" class="d-near"/><path d="M625.6 170 L618.6 158 L632.6 158 Z" class="d-rev"/><path d="M220.6 156 L213.6 168 L227.6 168 Z" class="d-sorted"/><path d="M587 156 L594 163 L587 170 L580 163 Z" class="d-few"/></g>
+<g><text x="156" y="202" text-anchor="end" class="d-label">Shell sort</text>
+<line x1="358.1" x2="434.7" y1="197" y2="197" class="d-range"/>
+<circle cx="434.7" cy="197" r="6" class="d-random"/><rect x="355.4" y="192" width="10" height="10" class="d-near"/><path d="M405.9 204 L398.9 192 L412.9 192 Z" class="d-rev"/><path d="M358.1 190 L351.1 202 L365.1 202 Z" class="d-sorted"/><path d="M393.5 190 L400.5 197 L393.5 204 L386.5 197 Z" class="d-few"/></g>
+<g><text x="156" y="236" text-anchor="end" class="d-label">Quick sort</text>
+<line x1="398.2" x2="573.0" y1="231" y2="231" class="d-range"/>
+<circle cx="398.2" cy="231" r="6" class="d-random"/><rect x="562.3" y="226" width="10" height="10" class="d-near"/><path d="M573 238 L566 226 L580 226 Z" class="d-rev"/><path d="M572.6 224 L565.6 236 L579.6 236 Z" class="d-sorted"/><path d="M465.8 224 L472.8 231 L465.8 238 L458.8 231 Z" class="d-few"/></g>
+<g><text x="156" y="270" text-anchor="end" class="d-label">Merge sort</text>
+<line x1="406.9" x2="423.4" y1="265" y2="265" class="d-range"/>
+<circle cx="423.4" cy="265" r="6" class="d-random"/><rect x="402.3" y="260" width="10" height="10" class="d-near"/><path d="M409.5 272 L402.5 260 L416.5 260 Z" class="d-rev"/><path d="M406.9 258 L399.9 270 L413.9 270 Z" class="d-sorted"/><path d="M421.2 258 L428.2 265 L421.2 272 L414.2 265 Z" class="d-few"/></g>
+<g><text x="156" y="304" text-anchor="end" class="d-label">Heap sort</text>
+<line x1="432.8" x2="451.4" y1="299" y2="299" class="d-range"/>
+<circle cx="446.3" cy="299" r="6" class="d-random"/><rect x="446" y="294" width="10" height="10" class="d-near"/><path d="M439.3 306 L432.3 294 L446.3 294 Z" class="d-rev"/><path d="M451.4 292 L444.4 304 L458.4 304 Z" class="d-sorted"/><path d="M432.8 292 L439.8 299 L432.8 306 L425.8 299 Z" class="d-few"/></g>
+<g><text x="156" y="338" text-anchor="end" class="d-label">Radix sort</text>
+<line x1="274.0" x2="305.0" y1="333" y2="333" class="d-range"/>
+<circle cx="305" cy="333" r="6" class="d-random"/><rect x="300" y="328" width="10" height="10" class="d-near"/><path d="M305 340 L298 328 L312 328 Z" class="d-rev"/><path d="M305 326 L298 338 L312 338 Z" class="d-sorted"/><path d="M274 326 L281 333 L274 340 L267 333 Z" class="d-few"/></g>
+  </svg>
+  <p class="chart-unit">Operations = comparisons + swaps + writes. The grey line spans each sort's best and worst starting order: a long line means the input matters a lot.</p>
+</figure>
+</section>
+
+<section>
+<h2>Which sort for which job</h2>
+<div class="table-wrap"><table class="fg-jobs">
+<thead><tr><th scope="col">If…</th><th scope="col">Reach for</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">Moving a value costs far more than looking at it: never more than n − 1 swaps.</td><th scope="row" style="text-align:left"><a href="/selection-sort">Selection sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">The list is small or already nearly in order.</td><th scope="row" style="text-align:left"><a href="/insertion-sort">Insertion sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">Teaching what “one pass” means. Rarely the right choice in real code.</td><th scope="row" style="text-align:left"><a href="/bubble-sort">Bubble sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">Showing how a two-way pass fixes bubble sort's slow small values.</td><th scope="row" style="text-align:left"><a href="/cocktail-shaker-sort">Cocktail shaker sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">You want something faster than insertion sort with no extra memory and short code.</td><th scope="row" style="text-align:left"><a href="/shell-sort">Shell sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">Shuffled data and speed on average. Real libraries pick a random or median pivot.</td><th scope="row" style="text-align:left"><a href="/quick-sort">Quick sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">You need the same O(n log n) on every input, and a stable result. Costs n extra slots.</td><th scope="row" style="text-align:left"><a href="/merge-sort">Merge sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">You need O(n log n) on every input and no extra memory, and stability doesn't matter.</td><th scope="row" style="text-align:left"><a href="/heap-sort">Heap sort</a></th></tr>
+<tr><td style="text-align:left;white-space:normal;font-family:var(--sans)">The keys are integers or fixed-length strings that split into digits.</td><th scope="row" style="text-align:left"><a href="/radix-sort">Radix sort</a></th></tr>
+</tbody>
+</table></div>
+<p>Most real programs don't pick one: Timsort, the sort behind Python's sorted() and Java's sort for objects, combines merge sort with insertion sort for short runs. Use your language's own sort unless you have a reason not to.</p>
+</section>
+
+<section>
+<h2>Which sorts your exam needs</h2>
+<p>Every GCSE Computer Science specification in England names bubble sort and merge sort; OCR adds insertion sort, and quick sort first appears at A level. The board-by-board table, with the wording from each specification, is on <a href="/data/gcse-sorting-algorithms/">Which sorting algorithms do GCSE and A-level students have to learn?</a></p>
+</section>
+
+<section>
+<h2>Print it, share it, embed it</h2>
+<ul>
+<li><strong>Print</strong>: download the <a href="/data/sorting-field-guide/sorting-field-guide-poster.pdf" download>poster PDF</a> (A3 landscape, scales to A4), or use the button at the top to print just the nine cards from your browser.</li>
+<li><strong>Data</strong>: the <a href="/data/sorting-field-guide/sorting-field-guide.csv" download>CSV</a> has every property and operation count on the cards, plus all five starting orders.</li>
+<li><strong>Link</strong>: each card has its own anchor, for example <a href="#merge-sort">sortingalgo.com/data/sorting-field-guide/#merge-sort</a>.</li>
+</ul>
+</section>
+
+<section class="method">
+<h2>Where the numbers come from</h2>
+<ul>
+<li>The complexity, memory and stability on each card come from the same data the visualizer shows for that algorithm, so the guide and the visualizer never disagree.</li>
+<li>Quick sort here uses the last item as its pivot (Lomuto partition), which is what makes it slow on lists that are already sorted or reversed. Bubble sort and cocktail shaker sort stop after a pass with no swaps. Shell sort uses gaps n/2, n/4 … 1: its best case is O(n log n) and its worst case O(n²) for these gaps, and no proven result gives its average case, so the card says “unknown”.</li>
+<li>Operation counts: 200 numbers from seed 1ka, the same lists as <a href="/data/how-much-work/">How much work does each sorting algorithm do?</a>, where the method is described in full.</li>
+<li>Exam boards: from the specifications listed on <a href="/data/gcse-sorting-algorithms/">our GCSE and A-level page</a>, checked 12 November 2026.</li>
+<li>Checked on 24 November 2026 against Sedgewick and Wayne's summary of sorting performance (<a href="https://algs4.cs.princeton.edu/cheatsheet/">algs4.cs.princeton.edu/cheatsheet</a>) for selection, insertion, bubble, shell, merge, quick and heap sort, and against <a href="https://en.wikipedia.org/wiki/Shellsort">Wikipedia's Shellsort article</a> for the halving gaps. Cocktail shaker sort makes the same swaps as bubble sort and shares its bounds. Radix sort isn't in that summary; its O(d·(n + b)) is the usual bound for least-significant-digit radix sort.</li>
+<li>Further reading: Cormen, Leiserson, Rivest and Stein, <em>Introduction to Algorithms</em>; Sedgewick and Wayne, <em>Algorithms</em>, 4th edition (<a href="https://algs4.cs.princeton.edu/20sorting/">algs4.cs.princeton.edu</a>).</li>
+</ul>
+</section>
+<section class="cite">
+<h2>Using these numbers</h2>
+<p>You're welcome to quote, chart or republish anything on this page. Please credit <strong>SortingAlgo</strong> and link to this page:<br /><a href="https://sortingalgo.com/data/sorting-field-guide/">https://sortingalgo.com/data/sorting-field-guide/</a></p>
+</section>
+</article>
+</main>
+<footer class="foot"><a href="/">SortingAlgo</a> · free, no sign-up · <a href="/data/how-much-work/">How much work each sort does</a> · <a href="/data/santas-list/">Sorting Santa's list</a> · <a href="/data/gcse-sorting-algorithms/">GCSE sorting algorithms</a> · <a href="/data/sorting-field-guide/">Sorting field guide</a> · <a href="/data/ai-shuffle-test/">AI shuffle test</a> · <a href="/data/big-o-by-counting/">Working out big-O</a> · <a href="/data/joke-sorts/">Joke sorts, run for real</a> · <a href="/data/bubble-sort-by-hand/">Bubble sort by hand</a> · <a href="/data/extra-memory/">Extra memory per sort</a> · <a href="/data/n-log-n-floor/">The n log n floor</a> · <a href="/data/sort-by-two-columns/">Sorting by two columns</a></footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Algorithm Benchmarks: exact comparisons, swaps and writes</title>
+<meta name="description" content="Compare exact, deterministic operation counts for nine sorting algorithms across input distributions and array sizes. Data by SortingAlgo, CC BY 4.0.">
+<style>
+  :root { --bg:#fff; --fg:#14161c; --muted:#5d6270; --line:#e3e5ea; --card:#f6f7f9; --accent:#6d4aff; --accent2:#e0447c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111317; --fg:#eceef2; --muted:#9aa0ad; --line:#2a2e36; --card:#1a1d23; --accent:#9b84ff; --accent2:#ff6fa0; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 6px; }
+  .lede { color:var(--muted); margin:0 0 18px; }
+  .source { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:18px; font-size:.95rem; }
+  a { color:var(--accent); }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:12px; }
+  label { display:block; font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+  select { width:100%; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); font:inherit; }
+  fieldset { border:1px solid var(--line); border-radius:10px; padding:8px 12px 10px; margin:0 0 16px; }
+  legend { font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); padding:0 4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .chips label { display:inline-flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-weight:400; font-size:.95rem; color:var(--fg); margin:0; }
+  .chart { margin:8px 0 6px; }
+  .row { display:grid; grid-template-columns:170px 1fr 92px; align-items:center; gap:10px; margin:6px 0; }
+  .row .name { font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .track { background:var(--card); border-radius:6px; height:22px; position:relative; overflow:hidden; }
+  .bar { height:100%; border-radius:6px; background:linear-gradient(90deg,var(--accent),var(--accent2)); min-width:2px; }
+  .val { font-variant-numeric:tabular-nums; text-align:right; font-size:.92rem; }
+  .note { color:var(--muted); font-size:.85rem; margin:4px 0 20px; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-weight:600; color:var(--muted); }
+  .tablewrap { overflow-x:auto; }
+  footer { margin-top:28px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); padding-top:14px; }
+  @media (max-width:560px) { .row { grid-template-columns:110px 1fr 74px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sorting algorithm benchmarks: exact operation counts</h1>
+  <p class="lede">Comparisons, swaps and writes for nine sorting algorithms on the same seeded inputs. The counts are deterministic and reproducible.</p>
+
+  <p class="source">Data: <a href="https://sortingalgo.com">SortingAlgo</a> (CC BY 4.0) · DOI: <span id="doi">10.5281/zenodo.24510183</span> · Watch any run step by step at <a href="https://sortingalgo.com">sortingalgo.com</a></p>
+
+  <div class="controls">
+    <div><label for="dist">Input distribution</label><select id="dist"></select></div>
+    <div><label for="size">Array size n</label><select id="size"></select></div>
+    <div><label for="metric">Metric</label>
+      <select id="metric">
+        <option value="total_operations">Total operations</option>
+        <option value="comparisons">Comparisons</option>
+        <option value="swaps">Swaps</option>
+        <option value="writes">Writes</option>
+      </select></div>
+    <div><label for="scale">Scale</label>
+      <select id="scale"><option value="linear">Linear</option><option value="log">Logarithmic</option></select></div>
+  </div>
+
+  <fieldset><legend>Algorithms</legend><div class="chips" id="algos"></div></fieldset>
+
+  <div class="chart" id="chart" role="img" aria-label="Bar chart of operation counts"></div>
+  <p class="note" id="note"></p>
+
+  <h2 style="font-size:1.1rem">All metrics for this selection</h2>
+  <div class="tablewrap"><table id="table"></table></div>
+
+  <footer>
+    Counting rules: one comparison per value comparison, one swap per exchange, one write per value moved to a new position (merge and radix sort). Quick sort uses the Lomuto partition with the last element as pivot. Inputs come from mulberry32 with seed 2026. Full methodology: <a href="https://sortingalgo.com/data/how-much-work/">sortingalgo.com/data/how-much-work</a>.<br>
+    Dataset: <a href="data.csv">data.csv</a> · Python: <code>pip install sortingalgo-bench</code> · Published by <a href="https://sortingalgo.com">SortingAlgo</a>.
+  </footer>
+</main>
+<script>
+(() => {
+  const DOI = "10.5281/zenodo.24510183";
+  if (!DOI.startsWith("[")) document.getElementById("doi").innerHTML = `<a href="https://doi.org/${DOI}">${DOI}</a>`;
+
+  const DIST_LABEL = { random: "Random", nearly_sorted: "Nearly sorted", reversed: "Reversed", sorted: "Already sorted", few_unique: "Few unique values" };
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const parse = (text) => {
+    const lines = text.trim().split(/\r?\n/);
+    const head = lines.shift().split(",");
+    return lines.map((line) => {
+      const cells = line.split(",");
+      const r = Object.fromEntries(head.map((h, i) => [h, cells[i] ?? ""]));
+      for (const k of ["array_size_n", "comparisons", "swaps", "writes", "total_operations"]) r[k] = Number(r[k]);
+      return r;
+    });
+  };
+
+  fetch("data.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((text) => {
+    const rows = parse(text);
+    const uniq = (k) => [...new Set(rows.map((r) => r[k]))];
+    const algos = uniq("algorithm_name");
+    $("dist").innerHTML = uniq("input_distribution").map((d) => `<option value="${d}">${DIST_LABEL[d] ?? d}</option>`).join("");
+    $("size").innerHTML = uniq("array_size_n").sort((a, b) => a - b).map((n) => `<option value="${n}">${fmt(n)}</option>`).join("");
+    $("size").value = "1000";
+    $("algos").innerHTML = algos.map((a, i) => `<label><input type="checkbox" value="${esc(a)}" checked> ${esc(a)}</label>`).join("");
+
+    const render = () => {
+      const dist = $("dist").value, n = Number($("size").value), metric = $("metric").value, log = $("scale").value === "log";
+      const on = new Set([...$("algos").querySelectorAll("input:checked")].map((c) => c.value));
+      const sel = rows.filter((r) => r.input_distribution === dist && r.array_size_n === n && on.has(r.algorithm_name))
+        .sort((a, b) => a[metric] - b[metric]);
+      const max = Math.max(1, ...sel.map((r) => r[metric]));
+      const w = (v) => (v <= 0 ? 0 : log ? (Math.log10(v + 1) / Math.log10(max + 1)) * 100 : (v / max) * 100);
+      $("chart").innerHTML = sel.length ? sel.map((r) => `
+        <div class="row"><span class="name">${r.replay_url ? `<a href="${esc(r.replay_url)}" title="Replay this run on SortingAlgo">${esc(r.algorithm_name)}</a>` : esc(r.algorithm_name)}</span>
+        <div class="track"><div class="bar" style="width:${w(r[metric]).toFixed(2)}%"></div></div>
+        <span class="val">${fmt(r[metric])}</span></div>`).join("") : "<p>Select at least one algorithm.</p>";
+      $("note").textContent = `${$("metric").selectedOptions[0].text}, ${DIST_LABEL[dist] ?? dist} input, n = ${fmt(n)}, fewest first${log ? " (log scale)" : ""}.`
+        + (n <= 400 ? " Click an algorithm to watch this exact run." : " n = 1,000 runs are computed only; the visualizer goes up to n = 400.");
+      $("table").innerHTML = `<thead><tr><th>Algorithm</th><th>Comparisons</th><th>Swaps</th><th>Writes</th><th>Total</th></tr></thead><tbody>`
+        + sel.map((r) => `<tr><td>${esc(r.algorithm_name)}</td><td>${fmt(r.comparisons)}</td><td>${fmt(r.swaps)}</td><td>${fmt(r.writes)}</td><td>${fmt(r.total_operations)}</td></tr>`).join("") + "</tbody>";
+    };
+    for (const id of ["dist", "size", "metric", "scale"]) $(id).addEventListener("change", render);
+    $("algos").addEventListener("change", render);
+    render();
+  }).catch((e) => { $("chart").textContent = `Could not load data.csv (${e.message}).`; });
+})();
+</script>
+</body>
+</html>
